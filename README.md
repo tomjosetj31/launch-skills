@@ -82,9 +82,11 @@ Each skill has three test cases in `evals/<case>/` (a prompt plus graders). Run 
 | Skill | Cases | With skill | Without skill |
 |---|---|---|---|
 | launch-free-platforms (iteration 4) | AI extension beta · OSS CLI dev tool · narrow B2B SaaS | 100% | 33–50% |
-| launch-paid-platforms (iteration 2) | small dev-tool budget · B2B newsletter choice · vote service + AppSumo | 100% | 50–83% |
+| launch-paid-platforms (iterations 4–5) | small dev-tool budget · B2B newsletter choice · vote service + AppSumo | 100% | 71–86% |
 
 In iteration 3 the free skill still let some invented facts into copy (team roles, UI placement, "not for" lines), scoring 83–100%. The unsupported-claim check (`check_drafts.py --source` plus a required `claims.md`) fixed this in iteration 4.
+
+For the paid skill, iterations 4–5 tightened the checks (ranges and figures in the chat reply must match the plan, no unsourced industry claims in copy, a costed runner-up when fewer than two buys are recommended). Iteration 5 reran only the two affected cases.
 
 ## Keeping it current
 

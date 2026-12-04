@@ -10,7 +10,7 @@
       "name": "launch-skills",
       "displayName": "Launch Skills",
       "description": "Plan and write a product launch: pick free platforms (Product Hunt, Show HN, Reddit, X, LinkedIn, stores, directories), build a dated timeline, draft platform-native copy checked against each platform's limits and rules, and judge paid placements (newsletters, directory fast-tracks, launch ads, AppSumo) on cost per signup.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "tomjosetj31"
       },

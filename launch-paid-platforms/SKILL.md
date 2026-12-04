@@ -96,7 +96,9 @@ Put the dated buys in the plan alongside (not instead of) the free launch timeli
 
 ### 8. Write the copy
 
-Write the creative for each buy following the format in its reference file (newsletter blurb, ad headline + body, directory listing). Keep facts identical to the brief. Every claim must trace to something the person told you — features, outcomes ("no IT team needed"), roadmap status ("coming" stays "coming"), numbers and offers; anything else goes in a `[placeholder]`. Sponsor copy is read by strangers deciding whether to trust you, so an invented feature costs more here than anywhere. Write them into `copy.json` and run:
+Write the creative for each buy following the format in its reference file (newsletter blurb, ad headline + body, directory listing). Keep facts identical to the brief. Every claim must trace to something the person told you — features, outcomes ("no IT team needed"), roadmap status ("coming" stays "coming"), numbers and offers; anything else goes in a `[placeholder]`. Sponsor copy is read by strangers deciding whether to trust you, so an invented feature costs more here than anywhere.
+
+Claims about the **audience or industry** count too, and they slip in through the calendar hook: "most patients' dental benefits reset in January", "every dev team is cleaning up secrets after the holidays". If the person didn't say it and you can't cite a source, soften it to what is safely true ("for many patients", "if your clinic sees a January rush") or leave it out. A wrong generalisation in a hook is the first thing a reader in that industry notices. Write them into `copy.json` and run:
 
 ```bash
 python3 scripts/check_copy.py <output-folder>/copy.json
@@ -117,7 +119,14 @@ copy/<placement>.md  # ready-to-send creative per buy, with specs and booking no
 copy.json            # what the checker validated
 tracking-sheet.md    # UTMs, codes, targets; columns to fill in after launch
 ```
-Finish in chat with: the budget split, the first buy to make (and by when), what needs a quote, and the stop rule ("pause any placement costing more than $Y per signup after N days").
+Finish in chat with:
+- the budget split, as a table with one row per buy: cap, expected visits or signups as a **low–high range**, and cost per signup low–high
+- the **runner-up**: if you recommend fewer than two buys for launch week, name the best option you didn't pick, with its cap, estimate and why it falls short ("Product Hunt ads test, cap $300, est. $8–40 per signup — above your $3.60 ceiling"). The person asked how to spend a budget, so show them what the next dollar would buy even when the answer is "hold it"; they may weigh reach or timing differently than the numbers do
+- the first buy to make (and by when)
+- what needs a quote
+- the stop rule ("pause any placement costing more than $Y per signup after N days")
+
+Most people read only the chat reply, so it has to carry the ranges, not just point to `roi-estimates.md`. **Copy every number in the reply from the plan files rather than recomputing or rounding it from memory.** Before sending, check that each figure and date in the reply (ranges, best and worst cases, reserve, totals, run dates, dead weeks) matches `budget-plan.md` and `roi-estimates.md`, and that the buys add up to the budget. A summary that disagrees with its own plan ("best case ~$19 per signup" when the plan says $5) makes the person trust neither.
 
 ## Updating this skill
 
