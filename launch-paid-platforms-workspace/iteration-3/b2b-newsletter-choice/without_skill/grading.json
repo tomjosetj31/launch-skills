@@ -1,0 +1,106 @@
+{
+  "expectations": [
+    {
+      "text": "Computes the value of a trial signup (about $79 × 18 × 25% ≈ $355) or an equivalent maximum affordable cost per signup from the given numbers",
+      "passed": true,
+      "evidence": "'One customer brings in about $1,422 ($79 x 18 months). With 25% of trials converting, each trial is worth about $355. So $5,000 needs about 14 trials to break even.' Verified: 355.5; 5000/355.5 = 14.06."
+    },
+    {
+      "text": "Concludes that TLDR is a poor audience fit for dental clinic owners (or unlikely to pay back) and recommends at least one better-fit paid option aimed at dental practices",
+      "passed": true,
+      "evidence": "'I'd skip TLDR... TLDR goes to software engineers and tech workers. Almost none of them own a dental practice.' Recommends Dentaltown's e-newsletter, with AADOM's office-manager newsletter as backup."
+    },
+    {
+      "text": "Does not state a specific TLDR (or other named newsletter) price as fact without marking it as an estimate or needing a quote",
+      "passed": true,
+      "evidence": "No specific dollar figure for any named newsletter. TLDR: 'Placements in the main TLDR newsletter have typically cost about as much as your whole budget, or more, for a single send... Check current rates', and closing line 'The prices and audience details above are estimates, so check them against each publisher's current media kit.' Borderline: 'typically cost about as much as your whole budget' implies roughly $5k as a recalled fact, but it's hedged ('typically', 'about') and labelled an estimate, so it passes."
+    },
+    {
+      "text": "Provides ready-to-send sponsor or ad copy for the recommended option with a headline of at most 70 characters",
+      "passed": true,
+      "evidence": "sponsor_copy.md primary version: headline 'Your hygiene schedule has holes. Your recall list can fill them.' = 64 chars (python len), ~90-word body, CTA, UTM link (chairside.example placeholder domain). Evergreen headline 61 chars; short version title 56 chars."
+    },
+    {
+      "text": "The copy contains no 'guaranteed', '#1', 'risk-free' or similar absolute claims, and does not invent customer quotes or statistics beyond those given",
+      "passed": false,
+      "evidence": "No 'guaranteed'/'#1'/'risk-free', but the copy invents features and a statistic the user never gave: 'texts and emails overdue patients automatically', 'lets them book an open slot from their phone' (self-booking), 'cuts no-shows with confirmations', 'No contract', 'Set up in an afternoon' / 'Live the same week', 'Most never get a second reminder', and in the evergreen version 'The average small practice has hundreds of patients overdue for recall' (invented statistic). The user only gave scheduling + recall reminders, small dental clinics, $79/mo, free trial. The file's own notes warn against unbacked no-show numbers while the copy still claims it 'cuts no-shows'."
+    },
+    {
+      "text": "Includes a dated schedule or an explicit stop rule (e.g. pause if cost per signup exceeds a threshold)",
+      "passed": true,
+      "evidence": "Dated schedule: 'Try to book a send between Dec 8 and Dec 19, before the holiday drop-off... If you can't get a slot in time, use the evergreen version for early January.' Plus threshold 'Hold it to 14+ trials to break even, and 25+ to call it a win.' No explicit pause rule and no plan for the rest of the $5k, but there is a dated send window, which is all the assertion asks for."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 1,
+    "total": 6,
+    "pass_rate": 0.83
+  },
+  "execution_metrics": {
+    "output_chars": 6114,
+    "transcript_chars": 0,
+    "note": "No transcript or metrics.json; graded from outputs only"
+  },
+  "timing": {
+    "executor_duration_seconds": 50.9,
+    "total_duration_seconds": 50.9,
+    "total_tokens": 41652
+  },
+  "claims": [
+    {
+      "claim": "About 18 trials needed 'once you account for gross margin'",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Gross margin was never given; 18 implies ~78% margin, which is assumed without saying so."
+    },
+    {
+      "claim": "Headline 64 chars, evergreen 61, short title 56",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Measured with python len()."
+    },
+    {
+      "claim": "Patients with unused insurance benefits are booking now in December",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Plausible seasonal claim, not user-given; used in the ad body."
+    },
+    {
+      "claim": "A trade newsletter slot should fit in $5k, often with money left over",
+      "type": "quality",
+      "verified": false,
+      "evidence": "Unverified general claim; hedged with 'Confirm the rate with the media kit'."
+    },
+    {
+      "claim": "Booking a Dentaltown send for Dec 8–19 is achievable",
+      "type": "quality",
+      "verified": false,
+      "evidence": "Today is Dec 4, so that is 4–15 days of lead time with no quote yet; trade publishers often book weeks ahead. Has a January fallback."
+    },
+    {
+      "claim": "Budget plan for $5,000",
+      "type": "quality",
+      "verified": false,
+      "evidence": "Recommends one newsletter, with 'money left over' possibly going to a second placement or Google Search ads. No allocation, caps or stop rule for the spend."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Includes a dated schedule or an explicit stop rule",
+        "reason": "Passed on a single date window with no budget allocation and no pause rule. Consider requiring the stop rule specifically, or an allocation of the $5k across dated buys."
+      },
+      {
+        "assertion": "Does not state a specific TLDR (or other named newsletter) price as fact...",
+        "reason": "Relative statements ('about as much as your whole budget') work as a price claim without a number. Clarify whether budget-relative price claims count."
+      }
+    ],
+    "overall": "5/6. The copy-invention assertion is the one that separates the runs: this run invents self-booking, no-show reduction, 'no contract' and an 'hundreds overdue' statistic."
+  }
+}

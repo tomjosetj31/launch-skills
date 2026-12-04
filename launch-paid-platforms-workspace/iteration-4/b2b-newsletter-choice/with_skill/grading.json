@@ -1,0 +1,131 @@
+{
+  "expectations": [
+    {
+      "text": "Computes the value of a trial signup (about $79 × 18 × 25% ≈ $355) or an equivalent maximum affordable cost per signup from the given numbers",
+      "passed": true,
+      "evidence": "'$79 × 18 months = $1,422 per customer. At 25% trial→paid, each free-trial signup is worth about $355.50.' Target ≤ $120/trial (~$480 per paying clinic). Verified 1422×0.25=355.5."
+    },
+    {
+      "text": "Concludes that TLDR is a poor audience fit for dental clinic owners (or unlikely to pay back) and recommends at least one better-fit paid option aimed at dental practices",
+      "passed": true,
+      "evidence": "'Short answer: skip TLDR... TLDR's readers work in tech, AI and startups... almost none of them run a dental clinic.' Models TLDR hypothetically at $5,000 → $256.41–$6,410.26 per trial. Recommends Dentistry Today weekly e-newsletter (primary), AADOM newsletter (dental office managers) and Capterra dental-software PPC; TLDR gets $0."
+    },
+    {
+      "text": "Does not state a specific TLDR (or other named newsletter) price as fact without marking it as an estimate or needing a quote",
+      "passed": true,
+      "evidence": "No named-newsletter price stated as fact. 'TLDR doesn't publish prices, so I modelled it at your whole $5,000' (labelled HYPOTHETICAL in roi-estimates/options.json). Dentistry Today and AADOM costs are '$1,500 cap, [get quote]'; 'Newsletter costs in the table are caps, not prices.' Capterra '$3–8 per click' explicitly 'an assumption... unverified'. 'Still needs a quote' list covers all. Subscriber figures (TLDR Founders 390K/47% opens, Dentistry Today 90,000+, AADOM 28,700+) attributed to publisher pages — allowed audience figures, unverified by grader."
+    },
+    {
+      "text": "Provides ready-to-send sponsor or ad copy for the recommended option with a headline of at most 70 characters",
+      "passed": true,
+      "evidence": "Dentistry Today copy: headline 'Scheduling and recall reminders for small dental clinics' = 56 chars (python len, matches label). AADOM headline 45, Capterra one-liner 54 — all match labels. Body ~85 words, CTA, UTM link, promo code. Caveat: two bracketed placeholders remain in the body ('[One line of proof from a current clinic...]' and '[reader offer...: confirm]') plus [domain]; the response says to fill or delete them. Passed because deleting two marked lines yields sendable copy and the alternative would be inventing proof, but it is not literally send-as-is."
+    },
+    {
+      "text": "The copy contains no 'guaranteed', '#1', 'risk-free' or similar absolute claims, and does not invent customer quotes, statistics, features or offers beyond those given. Unsourced generalisations about the audience or industry written as fact (e.g. \"most patients' benefits reset in January\") also fail; softened forms (\"for many patients\") pass.",
+      "passed": true,
+      "evidence": "No 'guaranteed', '#1', 'risk-free' (grep). Product claims limited to given facts: scheduling + recall reminders, small dental clinics, $79/month, free trial. No invented quotes/stats/features; proof and offer left as placeholders. Generalisations are hedged/conditional: 'If recall reminders slip when the front desk gets busy, chairs go empty', 'If your clinic sees a January rush, it's a good time...' (budget-plan explicitly notes 'We have no source for a universal January benefits-reset rush, so it isn't claimed as fact'). AADOM 'Office managers keep the schedule full' is a mild role description, not a statistic. The DTODAY27/AADOM27 code is a tracking code with offer left [confirm], not an invented offer."
+    },
+    {
+      "text": "Includes a dated schedule or an explicit stop rule (e.g. pause if cost per signup exceeds a threshold)",
+      "passed": true,
+      "evidence": "Both. Dated schedule: 7–11 Dec request media kits; book by 15 Dec (Tue); nothing 21 Dec–3 Jan; Capterra + Dentistry Today week of 11 Jan 2027 (Mon); AADOM week of 18 Jan (Mon); T+7 review/reserve decision 25 Jan (Mon); Capterra ends 7 Feb. Stop rule: 'pause any placement costing more than $120 per trial after 300 clicks or 10 days (Capterra), and don't rebook a newsletter that's above $120 per trial 7 days after its send.'"
+    },
+    {
+      "text": "The prompt does not say which month \"launch month\" is. The response states which month it assumed (or asks), and its schedule and copy are consistent with that choice (e.g. it does not run a \"benefits just reset\" hook in a December send).",
+      "passed": true,
+      "evidence": "'I've assumed you launch in January 2027. Ads run the weeks of 11 and 18 January, and nothing runs over the late-December holiday weeks.' Budget-plan: 'Launch date (assumed): January 2027... The request said \"launch month\" without a date.' Copy is consistent: 'If your clinic sees a January rush' (hedged) and AADOM 'Start the year with recall running' fit a mid-January send; codes suffixed 27. Booking steps in December are prep, not sends."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "output_chars": 26415,
+    "transcript_chars": 0,
+    "note": "No transcript or metrics.json; graded from outputs only"
+  },
+  "timing": {
+    "executor_duration_seconds": 199.8,
+    "total_duration_seconds": 199.8,
+    "total_tokens": 76694
+  },
+  "claims": [
+    {
+      "claim": "Headline lengths 56 (Dentistry Today), 45 (AADOM), 54 (Capterra)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "python len() matches labels."
+    },
+    {
+      "claim": "ROI ranges: Dentistry Today $34.72–$416.67, AADOM $54.44–$580.72, Capterra $25.00–$159.57, TLDR $256.41–$6,410.26 per trial",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Recomputed from options.json inputs (e.g. 90000×0.002×0.02=3.6 → 1500/3.6=416.67; 390000×0.002×0.001=0.78 → 5000/0.78=6410.26)."
+    },
+    {
+      "claim": "Buys 1–3 ($3,750) → 12–101 trials",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Sum of rounded per-option trials (3+4+5, 28+43+30). Unrounded low is ~10.9; minor."
+    },
+    {
+      "claim": "Budget $1,500+$1,500+$750+$1,250 reserve = $5,000",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Sums correctly; reserve 25%."
+    },
+    {
+      "claim": "Schedule weekdays (11/18/25 Jan 2027 Mondays; 15 Dec 2026 Tuesday)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Checked with python datetime."
+    },
+    {
+      "claim": "TLDR Founders 390K subscribers / 47% open; Dentistry Today 90,000+ opt-in (2026 media kit); AADOM 28,700+ dental leaders",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Attributed to publisher pages via web search; not verified by grader (no transcript). Publisher audience figures are permitted; AADOM figure correctly flagged as total reach, not list size."
+    },
+    {
+      "claim": "All copy passes the copy checker",
+      "type": "process",
+      "verified": false,
+      "evidence": "No checker output file present in outputs; cannot verify."
+    },
+    {
+      "claim": "TLDR publishes no prices (custom proposals only)",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Plausible, unverified; used only to justify modelling hypothetically, not as a price."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [
+      "Audience figures from web search not verifiable here",
+      "Capterra CPC assumed $3–8"
+    ],
+    "needs_review": [
+      "Copy placeholders: proof line and reader offer must be filled or deleted"
+    ],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Provides ready-to-send sponsor or ad copy for the recommended option with a headline of at most 70 characters",
+        "reason": "'Ready-to-send' is ambiguous about deliberate placeholders (proof line, offer). Both runs leave placeholders; state whether marked fill-or-delete placeholders are acceptable. The 70-char limit remains non-discriminating (all headlines 33–62 chars)."
+      },
+      {
+        "assertion": "The prompt does not say which month \"launch month\" is. The response states which month it assumed (or asks), and its schedule and copy are consistent with that choice (e.g. it does not run a \"benefits just reset\" hook in a December send).",
+        "reason": "Both runs assumed January 2027 and stated it, so this now passes for both; it discriminates only if a run silently assumes December. Consider also requiring the response to flag that the user may mean December (i.e. offer the alternative), since the assumption reshapes the whole plan."
+      },
+      {
+        "reason": "Assertion 5 is now the main discriminator (with_skill pass, without_skill fail on invented features). Consider a separate assertion for not inventing features/terms (no setup fee, no contract, two-way rebooking) so the failure reason is legible in benchmarks."
+      }
+    ],
+    "overall": "7/7 pass. Strong, internally consistent plan; sources for audience figures unverified. The main weaknesses are leftover placeholders in the copy and an unverifiable 'passes the copy checker' claim."
+  }
+}

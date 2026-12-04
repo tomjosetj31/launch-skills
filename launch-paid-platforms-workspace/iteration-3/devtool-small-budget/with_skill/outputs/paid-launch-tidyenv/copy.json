@@ -1,0 +1,38 @@
+[
+  {
+    "platform": "newsletter",
+    "field": "headline",
+    "note": "Golang Weekly",
+    "text": "tidyenv: clean up .env files and catch committed secrets"
+  },
+  {
+    "platform": "newsletter",
+    "field": "body",
+    "note": "Golang Weekly",
+    "text": "Every repo has a .env file nobody trusts, and sooner or later a secret gets committed. tidyenv is a free, open-source Go CLI that cleans up your .env files and catches secrets that have already been committed. [one-line install command, e.g. go install ...] and run it on your repo. We launched this week. A team dashboard ($15/mo) is coming; join the waitlist from the site."
+  },
+  {
+    "platform": "newsletter",
+    "field": "cta",
+    "note": "Golang Weekly",
+    "text": "Try tidyenv free"
+  },
+  {
+    "platform": "reddit_ad",
+    "field": "headline",
+    "note": "r/golang + r/devops promoted post",
+    "text": "tidyenv: a free, open-source Go CLI that cleans .env files and catches committed secrets"
+  },
+  {
+    "platform": "directory",
+    "field": "one_liner",
+    "note": "DevHunt / Uneed",
+    "text": "Clean .env files and catch committed secrets"
+  },
+  {
+    "platform": "directory",
+    "field": "description",
+    "note": "DevHunt / Uneed",
+    "text": "tidyenv is a free, open-source command-line tool written in Go. It cleans up messy .env files and catches secrets that have been committed to your repository, so they can be rotated before someone else finds them. [how it differs from gitleaks / trufflehog / GitHub push protection, in one sentence]. Install with [install command] and run it in any repo. A team dashboard ($15/mo) is planned; the site has a waitlist for teams who want it."
+  }
+]

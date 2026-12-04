@@ -1,0 +1,44 @@
+[
+  {
+    "platform": "newsletter",
+    "field": "headline",
+    "note": "Golang Weekly",
+    "text": "tidyenv: clean up .env files and catch committed secrets"
+  },
+  {
+    "platform": "newsletter",
+    "field": "body",
+    "note": "Golang Weekly",
+    "text": "Messy .env files and secrets that slip into commits are easy to miss in review. tidyenv is a free, open-source CLI written in Go that cleans up your .env files and flags secrets that have been committed. It launched on December 15 \u2014 try it on a repo and tell us what it finds."
+  },
+  {
+    "platform": "newsletter",
+    "field": "cta",
+    "note": "Golang Weekly",
+    "text": "Get tidyenv on GitHub"
+  },
+  {
+    "platform": "dev_text_ad",
+    "field": "text",
+    "note": "DevHunt promoted slot",
+    "text": "tidyenv: a free, open-source Go CLI that cleans .env files and catches committed secrets."
+  },
+  {
+    "platform": "directory",
+    "field": "one_liner",
+    "note": "DevHunt listing",
+    "text": "Clean .env files and catch committed secrets"
+  },
+  {
+    "platform": "directory",
+    "field": "description",
+    "note": "DevHunt listing",
+    "text": "tidyenv is a free, open-source command-line tool written in Go. It cleans up .env files and catches secrets that have been committed to your repository. Install it, point it at a repo, and see what it finds. A team dashboard ($15/mo) is planned but not built yet; join the waitlist on the site if you would use one."
+  },
+  {
+    "platform": "reddit_ad",
+    "field": "headline",
+    "note": "Runner-up only, r/golang + r/devops",
+    "text": "Free, open-source Go CLI that cleans .env files and catches committed secrets. Feedback welcome."
+  }
+]

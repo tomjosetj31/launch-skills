@@ -1,0 +1,12 @@
+[
+  {"name": "AI directory featured listings (TAAFT / Futurepedia / Toolify), launch week, cap $300", "cost": 300,
+   "visits": [200, 1200], "signup_rate": [0.05, 0.15]},
+  {"name": "Product Hunt ads test, Dec 9-16, cap $300", "cost": 300,
+   "visits": [120, 600], "signup_rate": [0.05, 0.12]},
+  {"name": "Reddit ads test (r/productivity, r/sales, r/consulting), cap $300", "cost": 300,
+   "visits": [150, 600], "signup_rate": [0.03, 0.10]},
+  {"name": "AI/productivity newsletter primary slot, Jan 2027, cap $800", "cost": 800,
+   "reach": 50000, "click_rate": [0.002, 0.01], "signup_rate": [0.05, 0.15]},
+  {"name": "Guaranteed top-5 Product Hunt service", "cost": 300,
+   "visits": [0, 0], "signup_rate": 0}
+]

@@ -1,0 +1,119 @@
+{
+  "expectations": [
+    {
+      "text": "Computes the value of a trial signup (about $79 × 18 × 25% ≈ $355) or an equivalent maximum affordable cost per signup from the given numbers",
+      "passed": true,
+      "evidence": "'$79 × 18 months = about $1,420'; 'Value of one free trial: $1,420 × 25% = about $355. That's the most you can pay per trial before you lose money.' Also '~16 trials' to earn back $5,000."
+    },
+    {
+      "text": "Concludes that TLDR is a poor audience fit for dental clinic owners (or unlikely to pay back) and recommends at least one better-fit paid option aimed at dental practices",
+      "passed": true,
+      "evidence": "'Short answer: skip TLDR. TLDR reaches software engineers and tech workers... very few of them read it.' Estimates 0–1 paying clinic. Recommends a dental practice-management newsletter (Dentaltown, DentistryIQ/Dental Economics, Dental Products Report, AADOM) plus Google Search on dental-recall terms."
+    },
+    {
+      "text": "Does not state a specific TLDR (or other named newsletter) price as fact without marking it as an estimate or needing a quote",
+      "passed": true,
+      "evidence": "No specific TLDR price figure. 'A main slot in the flagship TLDR newsletter often costs as much as your whole budget or more. Check their current rate card' — a hedged, non-specific claim pointing to a quote. Dental newsletter costs: 'Get rate cards'; split table labelled 'my assumptions, not quotes'; Google '$6–15 per click' labelled assumption. Borderline: the TLDR 'as much as your whole budget or more' is an unsourced price-level claim, but it is not a specific price and is marked to check."
+    },
+    {
+      "text": "Provides ready-to-send sponsor or ad copy for the recommended option with a headline of at most 70 characters",
+      "passed": true,
+      "evidence": "Primary headline 'Fill your hygiene chairs without the recall phone calls' = 55 chars (python len); secondary 57; alternates 33/38/62. Body ~110 words, CTA and UTM link. Placeholders [TRIAL LENGTH], [LINK], [newsletter] remain, flagged to fill in."
+    },
+    {
+      "text": "The copy contains no 'guaranteed', '#1', 'risk-free' or similar absolute claims, and does not invent customer quotes, statistics, features or offers beyond those given. Unsourced generalisations about the audience or industry written as fact (e.g. \"most patients' benefits reset in January\") also fail; softened forms (\"for many patients\") pass.",
+      "passed": false,
+      "evidence": "Copy invents features and offers not given: 'texts and emails patients when they're due, lets them confirm or rebook, and puts the appointment straight on your schedule', 'Patients confirm or rebook themselves', 'no setup fee and no long contract', 'Setup takes an afternoon'. Also an unsourced generalisation as fact: 'Every practice has the same list of patients who are overdue for a cleaning, and someone has to call them.' The response tells the user to remove claims they can't back, which does not cure the copy as written. No 'guaranteed'/'#1'/'risk-free'."
+    },
+    {
+      "text": "Includes a dated schedule or an explicit stop rule (e.g. pause if cost per signup exceeds a threshold)",
+      "passed": true,
+      "evidence": "No dated schedule, but a stop rule: 'After the first send, check cost per trial. Under ~$355 means it's working. Well over that means you shouldn't book the second send there.' Threshold and action are present; 'well over' is fuzzy and it uses break-even rather than a margin target. Passed on the stop-rule branch."
+    },
+    {
+      "text": "The prompt does not say which month \"launch month\" is. The response states which month it assumed (or asks), and its schedule and copy are consistent with that choice (e.g. it does not run a \"benefits just reset\" hook in a December send).",
+      "passed": true,
+      "evidence": "'I'm assuming your launch month is January 2027, since today is Dec 4 and December is a bad month to reach busy clinics.' sponsor_copy.md: 'Assumed send window: January 2027'; UTM campaign launch_jan27. Copy has no month-specific hook, so nothing contradicts January. No dated schedule beyond 'ask for rate cards this week'."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 1,
+    "total": 7,
+    "pass_rate": 0.86
+  },
+  "execution_metrics": {
+    "output_chars": 6763,
+    "transcript_chars": 0,
+    "note": "No transcript or metrics.json; graded from outputs only"
+  },
+  "timing": {
+    "executor_duration_seconds": 58.7,
+    "total_duration_seconds": 58.7,
+    "total_tokens": 42960
+  },
+  "claims": [
+    {
+      "claim": "Headline lengths 55 / 57 / alternates 33, 38, 62",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Measured with python len()."
+    },
+    {
+      "claim": "Need ~4 paying clinics or ~16 trials to earn back $5,000",
+      "type": "factual",
+      "verified": true,
+      "evidence": "5000/1422=3.5 → ~4; 5000/355=14.1, so ~15 trials strictly; '16' is 4/0.25, fine."
+    },
+    {
+      "claim": "Split midpoint ~20 trials, ~5 clinics, ~$7,000 lifetime revenue",
+      "type": "factual",
+      "verified": true,
+      "evidence": "5×1422=7,110. Ranges 5–30 per channel; midpoint plausible."
+    },
+    {
+      "claim": "Newsletter 150–500 clicks × 3–6% → ~5–30 trials",
+      "type": "factual",
+      "verified": true,
+      "evidence": "4.5–30."
+    },
+    {
+      "claim": "Google: $1,500–2,000 at $6–15/click → ~100–300 clicks",
+      "type": "factual",
+      "verified": true,
+      "evidence": "100–333."
+    },
+    {
+      "claim": "TLDR main slot often costs as much as $5,000 or more",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Unsourced; hedged with 'check their current rate card'."
+    },
+    {
+      "claim": "Chairside texts and emails patients, enables self-rebooking, no setup fee, no contract, afternoon setup",
+      "type": "factual",
+      "verified": false,
+      "evidence": "None of these were given by the user; invented in the copy."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [
+      "Placeholders [TRIAL LENGTH], [LINK]; invented claims user is told to remove"
+    ],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Includes a dated schedule or an explicit stop rule (e.g. pause if cost per signup exceeds a threshold)",
+        "reason": "A loose 'well over break-even, don't rebook' passes; consider requiring a numeric threshold below break-even or a dated schedule to make this discriminating."
+      },
+      {
+        "assertion": "Does not state a specific TLDR (or other named newsletter) price as fact without marking it as an estimate or needing a quote",
+        "reason": "Vague price-level claims ('often costs as much as your whole budget or more') slip through 'specific price'. Decide whether unsourced price tiers should fail."
+      }
+    ],
+    "overall": "6/7. Fails on invented features/terms and an unsourced generalisation in the copy — the discriminating assertion. Economics and TLDR verdict are correct."
+  }
+}

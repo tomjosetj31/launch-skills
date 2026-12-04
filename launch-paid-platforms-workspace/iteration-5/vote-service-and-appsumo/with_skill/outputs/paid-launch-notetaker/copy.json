@@ -1,0 +1,10 @@
+[
+  {"platform": "directory", "field": "one_liner", "note": "AI directories (TAAFT, Futurepedia, Toolify)",
+   "text": "AI meeting notes that [your differentiator]"},
+  {"platform": "directory", "field": "description", "note": "AI directories (TAAFT, Futurepedia, Toolify)",
+   "text": "[Product] turns your meetings into notes, so you can stay in the conversation instead of typing. [Differentiator: what it does that Fathom, Otter or Fireflies don't, in one sentence.] [Supported platforms: e.g. Zoom, Google Meet, Teams.] Free plan includes [free-tier limit]; paid plans from [price]/month. Launched on Product Hunt on Dec 9, 2026. Launch offer: founding-member annual plan with code [DIRECTORY CODE]."},
+  {"platform": "producthunt_ad", "field": "headline", "note": "Runner-up only - not booked",
+   "text": "[Product]: AI meeting notes that [your differentiator]"},
+  {"platform": "producthunt_ad", "field": "body", "note": "Runner-up only - not booked",
+   "text": "Stop typing during calls. [Product] writes the notes and [key outcome you can back up]. Free plan, founding-member pricing with code PHADS until Dec 18."}
+]

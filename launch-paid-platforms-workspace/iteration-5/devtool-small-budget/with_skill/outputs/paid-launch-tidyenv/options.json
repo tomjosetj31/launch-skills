@@ -1,0 +1,10 @@
+[
+  {"name": "DevHunt promoted slot (pay per click, $0.90/click, cap $150)", "cost": 150,
+   "visits": 166, "signup_rate": [0.02, 0.08]},
+  {"name": "Golang Weekly sponsor slot (cap $600; reach is a placeholder until media kit)", "cost": 600,
+   "reach": [20000, 50000], "click_rate": [0.002, 0.01], "signup_rate": [0.02, 0.08]},
+  {"name": "RUNNER-UP: Reddit ads test, r/golang + r/devops (cap $250)", "cost": 250,
+   "visits": [100, 400], "signup_rate": [0.01, 0.05]},
+  {"name": "REJECTED: EthicalAds Security topic, $1,000 minimum at $4.35 CPM", "cost": 1000,
+   "reach": 229885, "click_rate": [0.001, 0.0015], "signup_rate": [0.01, 0.05]}
+]

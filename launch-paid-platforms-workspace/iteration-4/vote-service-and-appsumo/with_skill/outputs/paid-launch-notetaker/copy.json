@@ -1,0 +1,7 @@
+[
+  {"platform": "directory", "field": "one_liner", "text": "AI meeting notes that [core differentiator]", "note": "AI directory listing"},
+  {"platform": "directory", "field": "description", "text": "[Product] is an AI meeting notetaker. It [what it does in one sentence: e.g. joins/records your calls and writes the summary and action items]. Unlike the free notetakers you may already use, [the one thing it does better, in concrete terms]. [Free plan: what it includes and its limit]. We launched on Product Hunt on December 9, 2026 and are actively shipping fixes from launch feedback. [Founding-member offer, if live: what it is and until when].", "note": "AI directory listing"},
+  {"platform": "newsletter", "field": "headline", "text": "[Product]: AI meeting notes that [differentiator]", "note": "Deferred January classified draft"},
+  {"platform": "newsletter", "field": "body", "text": "Back-to-back calls and no time to write up notes? [Product] is an AI meeting notetaker that [what it does]. Where most notetakers stop at a transcript, it [differentiator, concrete]. [Proof: number of users or teams from launch, only if real]. Readers get [offer, e.g. founding-member price] until [date].", "note": "Deferred January classified draft"},
+  {"platform": "newsletter", "field": "cta", "text": "Try it free", "note": "Deferred January classified draft"}
+]

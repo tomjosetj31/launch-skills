@@ -1,0 +1,8 @@
+[
+  {"name": "Golang Weekly primary sponsor slot (cap $600, [get quote])", "cost": 600,
+   "visits": [200, 800], "signup_rate": [0.01, 0.04]},
+  {"name": "DevHunt promoted slot, launch week (cap $100, [get quote])", "cost": 100,
+   "visits": [50, 300], "signup_rate": [0.01, 0.04]},
+  {"name": "EthicalAds test, Go/DevOps/security topics (cap $300, minimum [get quote])", "cost": 300,
+   "visits": [60, 300], "signup_rate": [0.005, 0.02]}
+]

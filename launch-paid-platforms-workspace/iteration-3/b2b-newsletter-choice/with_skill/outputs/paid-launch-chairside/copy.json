@@ -1,0 +1,50 @@
+[
+  {
+    "platform": "newsletter",
+    "field": "headline",
+    "note": "dental newsletter primary",
+    "text": "Benefits just reset. Fill your January recall chairs."
+  },
+  {
+    "platform": "newsletter",
+    "field": "body",
+    "note": "dental newsletter primary",
+    "text": "January is when most patients' dental benefits start fresh, and your recall list is the quickest way to fill the schedule. Chairside handles scheduling and recall reminders for small dental clinics, so patients who are due for their visit get a reminder instead of slipping off the list. Made for small practices, at $79 a month. Start a free trial and get this month's recall reminders going."
+  },
+  {
+    "platform": "newsletter",
+    "field": "cta",
+    "note": "dental newsletter primary",
+    "text": "Start your free trial"
+  },
+  {
+    "platform": "newsletter",
+    "field": "headline",
+    "note": "dental newsletter classified / secondary",
+    "text": "Recall reminders for small dental clinics"
+  },
+  {
+    "platform": "newsletter",
+    "field": "body",
+    "note": "dental newsletter classified / secondary",
+    "text": "Chairside does scheduling and recall reminders for small dental practices, so patients who are due get reminded to book. $79/month. Free trial."
+  },
+  {
+    "platform": "newsletter",
+    "field": "cta",
+    "note": "dental newsletter classified / secondary",
+    "text": "Try Chairside free"
+  },
+  {
+    "platform": "directory",
+    "field": "one_liner",
+    "note": "Capterra PPC listing",
+    "text": "Scheduling and recall reminders for small dental clinics"
+  },
+  {
+    "platform": "directory",
+    "field": "description",
+    "note": "Capterra PPC listing",
+    "text": "Chairside is scheduling and recall-reminder software made for small dental clinics. Book appointments and remind patients when they're due for recall. Simple pricing: $79 per month. Start with a free trial."
+  }
+]
