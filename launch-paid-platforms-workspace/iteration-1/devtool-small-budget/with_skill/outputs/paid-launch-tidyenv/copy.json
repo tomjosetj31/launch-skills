@@ -1,9 +1,0 @@
-[
-  {"platform": "newsletter", "field": "headline", "text": "tidyenv: clean up .env files and catch committed secrets", "note": "Go newsletter primary slot"},
-  {"platform": "newsletter", "field": "body", "text": "Stale keys, duplicate variables, and the API key that slipped into a commit: most repos have at least one. tidyenv is a free, open source CLI written in Go that cleans up your .env files and catches secrets that were committed. We launch on December 15 and would love your feedback and issues.", "note": "Go newsletter primary slot, ~55 words"},
-  {"platform": "newsletter", "field": "cta", "text": "Try tidyenv on GitHub", "note": "Go newsletter primary slot"},
-  {"platform": "newsletter", "field": "body", "text": "tidyenv - a free, open source Go CLI that cleans .env files and catches committed secrets. Launched this week; feedback welcome.", "note": "Go newsletter classified fallback"},
-  {"platform": "dev_text_ad", "field": "text", "text": "tidyenv: free open source CLI that cleans .env files and catches committed secrets.", "note": "EthicalAds text"},
-  {"platform": "directory", "field": "one_liner", "text": "Clean .env files and catch committed secrets", "note": "DevHunt"},
-  {"platform": "directory", "field": "description", "text": "tidyenv is a free, open source command-line tool written in Go. It does two jobs that most projects with environment variables need: it cleans up .env files, and it catches secrets that have been committed to the repository. Install: [install command, e.g. go install / brew]. A paid team dashboard is planned for later; the CLI stays free and open source. Issues and pull requests welcome.", "note": "DevHunt description"}
-]

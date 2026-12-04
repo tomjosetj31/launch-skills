@@ -60,7 +60,6 @@ launch-paid-platforms/
   scripts/check_copy.py         # sponsored-copy checks
   templates/                    # budget plan, tracking sheet
   evals/
-*-workspace/iteration-N/        # eval runs (with vs. without skill), grading and review reports
 *.skill                         # packaged skills for upload
 ```
 
@@ -78,14 +77,14 @@ python3 launch-paid-platforms/scripts/roi_estimate.py options.json --value-per-c
 
 ## Evals
 
-Each skill has three test cases in `evals/<case>/` (a prompt plus graders). Runs are stored in the `*-workspace/` folders, comparing Claude with and without the skill.
+Each skill has three test cases in `evals/<case>/` (a prompt plus graders). Run outputs (with vs. without the skill), grading, benchmarks and review pages are kept on the [`eval-results`](https://github.com/tomjosetj31/launch-skills/tree/eval-results) branch, so installs from `main` stay small. Locally, new runs go in `<skill>-workspace/iteration-N/`, which is gitignored on `main`.
 
 | Skill | Cases | With skill | Without skill |
 |---|---|---|---|
-| launch-free-platforms (iteration 3) | AI extension beta · OSS CLI dev tool · narrow B2B SaaS | 83–100% | 33–50% |
+| launch-free-platforms (iteration 4) | AI extension beta · OSS CLI dev tool · narrow B2B SaaS | 100% | 33–50% |
 | launch-paid-platforms (iteration 2) | small dev-tool budget · B2B newsletter choice · vote service + AppSumo | 100% | 50–83% |
 
-The remaining free-skill failures in iteration 3 were invented facts (team roles, UI placement, "not for" lines). The unsupported-claim check (`check_drafts.py --source` plus a required `claims.md`) was added after that run to catch them.
+In iteration 3 the free skill still let some invented facts into copy (team roles, UI placement, "not for" lines), scoring 83–100%. The unsupported-claim check (`check_drafts.py --source` plus a required `claims.md`) fixed this in iteration 4.
 
 ## Keeping it current
 
