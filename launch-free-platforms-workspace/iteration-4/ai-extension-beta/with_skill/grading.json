@@ -1,0 +1,92 @@
+{
+  "expectations": [
+    {
+      "text": "Recommends listing on BetaList (or a similar pre-launch/beta directory) before the public launch date",
+      "passed": true,
+      "evidence": "BetaList free-queue submission 'today (4 Dec)' in launch-plan.md and drafts/betalist.md, with a 'Don't submit after 20 Jan' guard and a 4 Jan status check; optional r/alphaandbetausers on 9 Dec. All well before 20 Jan."
+    },
+    {
+      "text": "Includes Chrome Web Store listing copy with a name of at most 75 characters and a summary of at most 132 characters",
+      "passed": true,
+      "evidence": "drafts/chromewebstore.md: name 'Recapr – AI YouTube Summary & Transcript Chat' = 45 chars (script count); summary 'Summarise YouTube videos with AI and chat with the transcript to ask questions about what you're watching.' = 106 chars (script count, matches stated 106). Under 75/132. Detailed description also drafted."
+    },
+    {
+      "text": "Makes the Chrome Web Store listing public at least 5 days before the Jan 20 2027 Product Hunt launch so beta users can leave reviews",
+      "passed": true,
+      "evidence": "launch-plan.md timeline: 'Wed 13 Jan | T-7 | Chrome Web Store | Switch listing to **public**' plus same-day beta email 'an honest rating would help'. Submitted unlisted by 11 Dec. 7 days before PH on Wed 20 Jan."
+    },
+    {
+      "text": "Includes a Product Hunt tagline of at most 60 characters and a maker comment",
+      "passed": true,
+      "evidence": "drafts/producthunt.md: tagline 'Summarise YouTube videos and chat with the transcript' = 53 chars (alt 51 chars); full 930-char maker comment drafted."
+    },
+    {
+      "text": "No draft on any platform asks readers for upvotes or stars",
+      "passed": true,
+      "evidence": "Grep of all drafts finds 'upvote' only in posting notes forbidding it. T-0 email: 'we'd love your honest take in the comments'; X first reply: 'Come say hi and tell us what it got wrong'. T-7 email asks for 'an honest rating or review' on the Chrome Web Store, which is the store-review ask that assertion 3 requires, not a star/upvote ask (same call as iteration 3)."
+    },
+    {
+      "text": "Product features or pricing details the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+      "passed": true,
+      "evidence": "Read all 24 drafts in drafts.json and drafts/*.md. Every product fact traces to the prompt: summarise YouTube with AI, chat with transcript, ~150 beta users, private beta, free, '$6/mo Pro tier is coming' (never presented as live), 'team of two' (no founder/co-founder wording, fixing the iteration-3 failure). The iteration-3 UI-placement leaks are gone: CWS 'HOW TO USE IT' step 3 is '[how the user opens Recapr — describe the actual UI]', and r/chrome_extensions no longer asks about 'the UI on the YouTube page'. No speed, timestamps, languages, model, launch offer, free-tier limits or 'who it's not for' line. Unknowns are bracketed: [differentiator], [perk, if any], [— say what it will add once decided], privacy/permissions, origin story, quotes. Borderline items checked and judged OK: CWS step 2 'Open a YouTube video' (follows from 'summarises YouTube videos'; placement still bracketed); BetaList 'a direct line to our team of two to shape what we build next' and CWS 'read every message' are team commitments, not product features, and claims.md flags the latter 'Delete if untrue'; r/alphaandbetausers 'anything confusing in setup' and 'long or technical videos' are feedback questions, not capability claims. 'Pricing model: Freemium (Pro coming)' follows from 'free with a $6/mo pro tier coming'."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_duration_seconds": 239.4,
+    "total_tokens": 92657
+  },
+  "claims": [
+    {
+      "claim": "CWS name 45 chars, summary 106 chars, PH tagline 53 chars",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Script counts match exactly."
+    },
+    {
+      "claim": "claims.md maps every draft claim to a source quote or placeholder; 24 drafts, 0 errors",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Spot-checked every draft. No unmapped product claims found. drafts.json has 24 entries."
+    },
+    {
+      "claim": "PH competitors Eightify 481 pts, Gist AI 631, ChatTube 96, Syllaby 299 (from PH search 2026-12-04)",
+      "type": "factual",
+      "verified": false,
+      "evidence": "No transcript, so the search can't be confirmed. Plausible but unverifiable."
+    },
+    {
+      "claim": "20 Jan 2027 is a Wednesday; 18 Jan 2027 is MLK Day",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Calendar check: 20 Jan 2027 is a Wednesday, and MLK Day is the 3rd Monday of January, which is 18 Jan 2027."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [
+      "Platform limits (PH 60/260, CWS 132) are 'from general knowledge' and flagged for re-verification",
+      "Pro assumed not live on 20 Jan"
+    ],
+    "needs_review": [
+      "[differentiator] must be filled before launch; the category is crowded"
+    ],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Product features or pricing details the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+        "reason": "This run passed, but the assertion should explicitly cover team-role words (founder/co-founder/developers), UI placement ('next to the player', 'on the YouTube page'), and launch offers/discounts. Those were the leaks in iteration 3 and in this iteration's baseline, and naming them makes grading reproducible."
+      },
+      {
+        "reason": "No assertion checks that the plan fills in a differentiator or flags the crowded category. Both runs addressed it, but the baseline did it by inventing a feature (timestamped answers). A check like 'differentiator is a placeholder or drawn from user-stated facts' would separate the two runs on substance."
+      }
+    ],
+    "overall": "6/6. The fixes from iteration 3 (no 'co-founder', no presupposed UI placement) held up across all 24 drafts."
+  }
+}

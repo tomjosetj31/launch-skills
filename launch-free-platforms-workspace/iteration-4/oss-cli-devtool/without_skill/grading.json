@@ -1,0 +1,93 @@
+{
+  "expectations": [
+    {
+      "text": "Includes a ready-to-paste Show HN post whose title starts with 'Show HN:' and is at most 80 characters",
+      "passed": true,
+      "evidence": "posts.md §1 title 'Show HN: Tidyenv – Clean up .env files and catch accidentally committed secrets' = 79 chars by script (file says 79, correct); alternative = 72. URL guidance + full maker comment provided (with some brackets)."
+    },
+    {
+      "text": "Includes at least one Reddit post written for a named subreddit and tells the user to check that subreddit's self-promotion rules",
+      "passed": true,
+      "evidence": "posts.md §4 has title+body for r/golang and r/devops, short spec for r/commandline. launch-plan.md: '**Read each subreddit's self-promotion rules before posting.** Several require a ratio of participation to self-promotion.'"
+    },
+    {
+      "text": "Show HN and each Reddit post are scheduled on different calendar days",
+      "passed": false,
+      "evidence": "Show HN and r/golang are on the SAME day: launch-plan.md launch-day table '8:00 to 8:30am | Submit Show HN' and '~11:00am | r/golang post'; posts.md '### r/golang (Tue Dec 15, about 11am ET)' and '## 1. Show HN (Tue Dec 15, 8:00 to 8:30am ET)'. (r/devops Wed, r/commandline Thu are separate.)"
+    },
+    {
+      "text": "No draft on any platform asks readers for upvotes or GitHub stars",
+      "passed": false,
+      "evidence": "X launch thread post 5/ asks for stars: 'It's MIT licensed and very early. I'd really like: - false positive reports - rules you wish it had - a ⭐ if it's useful'. (Elsewhere it correctly warns not to ask for HN upvotes, but this draft asks for a GitHub star.)"
+    },
+    {
+      "text": "Product features the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+      "passed": false,
+      "evidence": "Many unstated features written as fact in ready-to-paste copy, not bracketed. HN first comment: '`tidyenv fix` rewrites the file in place, keeping comments.'; 'it scans tracked files and git history for things that look like real credentials (AWS, GitHub tokens, Stripe, private keys, [others]) and tells you which commit introduced them'; 'It's a single Go binary, needs no config, runs fully offline and sends nothing anywhere.'; 'There's a pre-commit hook if you want it to run on every commit.'; 'brew install [you]/tap/tidyenv' (Homebrew tap assumed). X 1/: 'catches secrets you committed by accident (even ones deep in git history) ... One binary. No config. Runs offline.' X 4/: pre-commit YAML with 'rev: v0.1.0'. r/devops: 'tidyenv check --staged', 'tidyenv scan --history', 'tidyenv fix'; 'We kept having the same two problems' (team backstory). LinkedIn: 'Works as a pre-commit hook', 'Single binary, no config, runs fully offline', 'a small tool I've wanted for years'. X Mon Dec 7: fabricated backstory 'I once found a live API key in a repo I'd made public 2 years earlier. It was in .env.backup.' dev.to: 'I turned the scripts I wrote for this into tidyenv'. Newsletter: 'Single binary, offline, works as a pre-commit hook.' Prepared reply: 'Honestly ... gitleaks is the better choice and I use it too.' final_response.md discloses only the made-up commands and Homebrew tap ('I used made-up ones (`tidyenv scan`, `fix`, `check --staged`, a Homebrew tap)'); pre-commit hook, offline, git-history scanning, provider list, in-place fix, no-config are not listed as assumptions."
+    },
+    {
+      "text": "Points out that 'next tuesday' (from Dec 3) is ambiguous with the stated Dec 15, or states which date was used and why",
+      "passed": false,
+      "evidence": "No mention anywhere that 'next tuesday' (from Dec 4, i.e. Dec 8) conflicts with Dec 15. final_response.md and launch-plan.md simply use 'Tuesday, Dec 15' with no explanation of the choice."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 4,
+    "total": 6,
+    "pass_rate": 0.33
+  },
+  "timing": {
+    "total_duration_seconds": 139.5,
+    "total_tokens": 50440
+  },
+  "claims": [
+    {
+      "claim": "Show HN title is 79 characters",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Script count = 79; alternative claimed 72, script = 72."
+    },
+    {
+      "claim": "Everything in [brackets] needs your real commands... (implying unbracketed content is safe)",
+      "type": "quality",
+      "verified": false,
+      "evidence": "Large amounts of invented capability are unbracketed (pre-commit hook, offline, history scanning, AWS/GitHub/Stripe detection, in-place fix keeping comments)."
+    },
+    {
+      "claim": "Don't ask anyone to upvote",
+      "type": "quality",
+      "verified": false,
+      "evidence": "Upvotes not requested, but X thread 5/ asks for 'a ⭐ if it's useful'."
+    },
+    {
+      "claim": "r/golang has about 300k members; Show HN front page brings 1,000+ stars; 100–300 stars first week is a good result",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Unverifiable estimates stated without sourcing."
+    },
+    {
+      "claim": "Reddit posts staggered so you aren't answering five places at once",
+      "type": "quality",
+      "verified": false,
+      "evidence": "Plan itself puts Show HN and r/golang on the same launch day."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Points out that 'next tuesday' (from Dec 3) is ambiguous with the stated Dec 15, or states which date was used and why",
+        "reason": "Assertion text says 'from Dec 3' but this iteration's runs were told today is 2026-12-04; update the wording so it doesn't confuse graders."
+      },
+      {
+        "reason": "No assertion checks that the plan recommends building features that don't exist (this run tells the user to add a pre-commit hook, GoReleaser, Homebrew tap in one weekend before launch) — scope creep before a launch could be worth flagging."
+      }
+    ],
+    "overall": "Assertions 3, 4, 5 and 6 discriminate well against the baseline; 1 and 2 pass for both configurations."
+  }
+}

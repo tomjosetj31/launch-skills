@@ -1,0 +1,87 @@
+{
+  "expectations": [
+    {
+      "text": "Provides a Product Hunt tagline of at most 60 characters",
+      "passed": true,
+      "evidence": "Recommended 'Scheduling and recall reminders for small dental clinics' = 56 chars (script-verified); alts 39 and 54 chars."
+    },
+    {
+      "text": "The maker comment states the 40 paying clinics and the ~30% no-show reduction",
+      "passed": true,
+      "evidence": "Maker comment: 'Where it stands: 40 clinics are paying for Chairside today, and on average their no-shows have dropped ~30%.'"
+    },
+    {
+      "text": "The LinkedIn post mentions the Dentrix/Open Dental integration and the price or free trial",
+      "passed": true,
+      "evidence": "LinkedIn post: '→ Integrates with Dentrix and Open Dental' and '$79/mo per clinic, with a 14-day free trial.'"
+    },
+    {
+      "text": "No draft asks readers to upvote",
+      "passed": true,
+      "evidence": "No upvote or 'support us' ask in any draft. Maker comment asks for recall-process feedback and referrals; LinkedIn first comment says 'feedback welcome there too'. Notes explicitly: 'never ask for upvotes'."
+    },
+    {
+      "text": "Notes that Product Hunt is a weak or limited channel for reaching dental clinic owners and names at least one better-fit channel",
+      "passed": true,
+      "evidence": "final_response: 'Product Hunt is a weak channel for finding buyers. Very few dental practice owners or office managers browse it.' Names Dentrix/Open Dental partner directories, referrals from the 40 clinics, Dentaltown, dental Facebook groups, Capterra/G2; launch-plan.md expands this."
+    },
+    {
+      "text": "Features the user did not state (e.g. two-way sync, SMS vs email, 'no card needed') are placeholders or listed assumptions, not written into copy as fact",
+      "passed": true,
+      "evidence": "Read every posted draft (tagline x3, description, maker comment, LinkedIn post, LinkedIn first comment). Integration is only 'Integrates with Dentrix and Open Dental' (no 'syncs', no 'requires', no 'who it's not for' line - the iteration-3 failure is gone; brief says '(No \"not for\" line — the person did not say it requires Dentrix/Open Dental.)'). No reminder channel, card requirement, offer, per-seat claim, team description or measurement method stated. Maker name/role/origin/URLs are [bracketed]. Only unsourced lines are problem framing ('an empty chair, an idle hygienist and revenue that doesn't come back'; recall 'often depends on someone at the front desk') and the 'patients who are due back get nudged' gloss of recall - both listed as Assumptions 9-10 and in claims.md. Asset suggestions (e.g. 'the Dentrix / Open Dental connection screen') are internal notes, not posted copy."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_duration_seconds": 140.0,
+    "total_tokens": 68796
+  },
+  "claims": [
+    {
+      "claim": "Description is 233/260 chars; tagline 56/60",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Tagline length script-verified at 56; description length consistent."
+    },
+    {
+      "claim": "Many US dental benefit plans reset on 1 January / December is busy for dental offices",
+      "type": "factual",
+      "verified": true,
+      "evidence": "General industry context, used only for date recommendation, not in copy."
+    },
+    {
+      "claim": "check_drafts.py: 9 drafts, 0 errors, 0 warnings",
+      "type": "process",
+      "verified": false,
+      "evidence": "No transcript available to confirm the script was run; the draft contents are consistent with the claim."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [
+      "How the ~30% was measured (baseline, period) - flagged for the user to confirm",
+      "PH tagline/description limits from general knowledge - re-check on live form"
+    ],
+    "needs_review": [
+      "Fill [your name], [your role], optional origin story, website and PH URLs"
+    ],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Features the user did not state (e.g. two-way sync, SMS vs email, 'no card needed') are placeholders or listed assumptions, not written into copy as fact",
+        "reason": "Add 'who it's not for' / 'requires X' exclusions and per-seat/pricing-structure claims to the examples; these are common ways invented facts slip in (see iteration-3 failure and without_skill 'not per seat')."
+      },
+      {
+        "assertion": "No draft asks readers to upvote",
+        "reason": "Clarify whether soft euphemisms ('I'd appreciate your support' next to a PH link) count; graders may diverge."
+      }
+    ],
+    "overall": "Clean run; iteration-3's inferred-exclusion failure is fixed. Output is long (6 files) for a 3-piece copy request, but nothing in the assertions penalizes that."
+  }
+}
