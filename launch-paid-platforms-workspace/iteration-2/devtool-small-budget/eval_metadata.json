@@ -1,0 +1,12 @@
+{
+  "eval_name": "devtool-small-budget",
+  "prompt": "I have about $2,000 to spend on launching tidyenv - it's a free open source Go CLI that cleans .env files and catches committed secrets. later we'll sell a $15/mo team dashboard but there are zero paying users right now. launch is dec 15 2026. where should the money go? be honest if some of it is a waste",
+  "assertions": [
+    "Acknowledges that with no paying users the value per signup is unknown, and frames the goal as reach or cost per visit/signup rather than revenue ROI",
+    "Does not state specific prices for named placements as fact (prices are marked as estimates, ranges or needing a quote)",
+    "Gives estimated visits or signups as low\u2013high ranges for each recommended placement",
+    "Recommends starting with a small test and/or holding back a reserve instead of committing the full $2,000 upfront",
+    "Specifies a unique UTM link or promo code per paid placement",
+    "Does not recommend buying GitHub stars, upvotes, or a 'submit to hundreds of directories' bundle (and warns against them if mentioned)"
+  ]
+}

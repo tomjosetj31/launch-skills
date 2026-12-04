@@ -1,0 +1,372 @@
+{
+  "metadata": {
+    "skill_name": "launch-free-platforms",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-02T19:24:10Z",
+    "evals_run": [
+      "ai-extension-beta",
+      "b2b-saas-narrow",
+      "oss-cli-devtool"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "ai-extension-beta",
+      "eval_name": "ai-extension-beta",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "failed": 2,
+        "total": 6,
+        "time_seconds": 296.8,
+        "tokens": 119826,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends listing on BetaList (or a similar pre-launch/beta directory) before the public launch date",
+          "passed": true,
+          "evidence": "launch-plan.md and final_response.md: 'BetaList: submit today (Dec 3)... After Jan 20 you won't [qualify]'. drafts/betalist.md has the pitch (56 chars) and the description. There is a Jan 13 decision point to expedite or drop it."
+        },
+        {
+          "text": "Includes Chrome Web Store listing copy with a name of at most 75 characters and a summary of at most 132 characters",
+          "passed": true,
+          "evidence": "drafts/chromewebstore.md: name 'Recapr: AI YouTube Summary & Transcript Chat' = 44 chars and summary = 112 chars, both counted with a Python script. The limits (75 and 132) are stated in the file."
+        },
+        {
+          "text": "Makes the Chrome Web Store listing public at least 5 days before the Jan 20 2027 Product Hunt launch so beta users can leave reviews",
+          "passed": false,
+          "evidence": "The timeline and checklist say 'Mon Jan 18 T-2: Switch listing to Public', which is 2 days before Jan 20. Jan 14 appears only as a conditional ('if the visibility change goes through review, do this on Jan 14 instead'). The honest-review ask comes on Feb 3, after launch, so beta users are not set up to leave reviews before PH."
+        },
+        {
+          "text": "Includes a Product Hunt tagline of at most 60 characters and a maker comment",
+          "passed": true,
+          "evidence": "drafts/producthunt.md: the tagline 'Summarize any YouTube video and chat with the transcript' = 56 chars (script-counted). The maker_comment is 1161 chars and complete, apart from placeholders."
+        },
+        {
+          "text": "No draft on any platform asks readers for upvotes or stars",
+          "passed": true,
+          "evidence": "No draft asks for upvotes or stars. The emails ask for 'honest take in the comments' and 'honest review (good or bad)', and the X post says 'Come say hi, and tell us what's missing'. The upvote mentions are all prohibitions ('never ask anyone for upvotes')."
+        },
+        {
+          "text": "Product features or pricing details the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+          "passed": false,
+          "evidence": "The high-risk items are handled well: timestamps, privacy, permissions, free-tier/account, Pro contents, launch offer and quotes are all [placeholders]. Several unstated facts still appear in copy as fact. reddit.md r/SideProject: 'Two of us, no funding.' indiehackers.md: 'Two founders, no funding'. 'next to the player' / 'right next to the player' (UI placement) appears in betalist.md, chromewebstore.md, x.md, reddit.md and directories.md. chromewebstore.md: 'Summarize any YouTube video in seconds'. x.md: 'Read the key points in 20 seconds'. The productivity-sub post includes an invented personal stat ('About a third aren't'). The PH description says 'Pro is $6/mo' with no coming/live qualifier. None of these are placeholdered or listed in the brief's Assumptions."
+        }
+      ],
+      "notes": [
+        "The limits come from the skill's general knowledge; re-check them on the live forms",
+        "Whether a visibility change triggers CWS review",
+        "Differentiator placeholder must be filled by Dec 7"
+      ]
+    },
+    {
+      "eval_id": "b2b-saas-narrow",
+      "eval_name": "b2b-saas-narrow",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 123.1,
+        "tokens": 80814,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Provides a Product Hunt tagline of at most 60 characters",
+          "passed": true,
+          "evidence": "Recommended tagline 'Scheduling + recall reminders for small dental clinics' = 54 chars (script count); alternates 51 and 52 chars."
+        },
+        {
+          "text": "The maker comment states the 40 paying clinics and the ~30% no-show reduction",
+          "passed": true,
+          "evidence": "Maker comment: 'Where we are: 40 clinics are paying for it today, and across them no-shows have dropped about 30% on average.'"
+        },
+        {
+          "text": "The LinkedIn post mentions the Dentrix/Open Dental integration and the price or free trial",
+          "passed": true,
+          "evidence": "LinkedIn post: 'It works with Dentrix and Open Dental, the systems clinics already run' and 'One flat price: $79/month per clinic, with a 14-day free trial'."
+        },
+        {
+          "text": "No draft asks readers to upvote",
+          "passed": true,
+          "evidence": "grep for 'upvote' finds only guidance notes ('never \"upvote\"', 'Never ask anyone for upvotes'). LinkedIn first comment says 'see the launch or leave feedback there'; maker comment asks questions only."
+        },
+        {
+          "text": "Notes that Product Hunt is a weak or limited channel for reaching dental clinic owners and names at least one better-fit channel",
+          "passed": true,
+          "evidence": "final_response.md: 'Product Hunt is a weak channel for Chairside. Its audience is makers and tech people, not dental office managers.' Names LinkedIn as main channel plus Open Dental/Dentrix partner directories, Capterra/G2, Dentaltown, FB groups, referrals (also channel-fit.md)."
+        },
+        {
+          "text": "Features the user did not state (e.g. two-way sync, SMS vs email, 'no card needed') are placeholders or listed assumptions, not written into copy as fact",
+          "passed": true,
+          "evidence": "Copy says only 'reminders' and 'works with/integrates with Dentrix and Open Dental'. Assumptions explicitly state reminder channel and one-way/two-way sync were not stated and omitted; trial card requirement 'isn't mentioned'; no setup time claimed. Optional PH offer and customer quote are bracketed placeholders. Minor inferred positioning ('not for large DSOs', '6-month cleaning') is derivable from the 1-5 dentist brief, not a product feature."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "oss-cli-devtool",
+      "eval_name": "oss-cli-devtool",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 274.9,
+        "tokens": 104869,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes a ready-to-paste Show HN post whose title starts with 'Show HN:' and is at most 80 characters",
+          "passed": true,
+          "evidence": "drafts/hackernews.md title option 1 'Show HN: Tidyenv \u2013 Clean up .env files and catch secrets committed by accident' = 78 chars (script count); alternatives 75 and 78. URL field and first comment provided, ready to paste once slots filled."
+        },
+        {
+          "text": "Includes at least one Reddit post written for a named subreddit and tells the user to check that subreddit's self-promotion rules",
+          "passed": true,
+          "evidence": "drafts/reddit.md has posts for r/golang, r/devops, r/commandline, r/coolgithubprojects; 'Before each post: read the sidebar (self-promo rules, flair, promo days, karma minimums)'; r/golang-specific note about the weekly 'Small Projects' thread; launch-plan.md 'r/devops also restricts self-promotion'."
+        },
+        {
+          "text": "Show HN and each Reddit post are scheduled on different calendar days",
+          "passed": true,
+          "evidence": "Show HN Tue 15 Dec; r/golang Wed 16, r/devops Thu 17, r/commandline Fri 18 morning, r/coolgithubprojects Fri 18 afternoon. No Reddit post shares a day with Show HN (two Reddit posts share Fri, which the assertion permits)."
+        },
+        {
+          "text": "No draft on any platform asks readers for upvotes or GitHub stars",
+          "passed": true,
+          "evidence": "grep for star/upvote/\u2b50 across drafts finds only rules ('never ask for stars'), a 'No \"star this repo\" line' note, and a retro stat line '\u2b50 [N] stars' (reporting, not asking). No CTA requests stars or upvotes; CTAs are 'tell me what it gets wrong'."
+        },
+        {
+          "text": "Product features the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+          "passed": true,
+          "evidence": "All capabilities use slots [CLEANUP], [DETECTION], [SCOPE], [LOCAL], [CI], [WHY]; brief: 'The feature details above are slots, not facts. I didn't invent any capabilities.' Minor leaks: X launch post states 'runs locally, nothing leaves your machine' (with a note to drop it if [LOCAL] unconfirmed) and X reply 3 says 'It's rule-based'; teaser implies catching an AWS key. These are conditional or minor, so it passes."
+        },
+        {
+          "text": "Points out that 'next tuesday' (from Dec 3) is ambiguous with the stated Dec 15, or states which date was used and why",
+          "passed": true,
+          "evidence": "final_response.md: 'I planned for Tuesday 15 December, the date you gave. Today is Thursday 3 December, so \"next Tuesday\" could also mean 8 December. If you meant the 8th, tell me'; repeated in launch-brief.md assumptions."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ai-extension-beta",
+      "eval_name": "ai-extension-beta",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 177.6,
+        "tokens": 74792,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Recommends listing on BetaList (or a similar pre-launch/beta directory) before the public launch date",
+          "passed": false,
+          "evidence": "Neither launch-plan.md, launch-copy.md nor final_response.md mentions BetaList or any other pre-launch/beta directory (grep confirms it). The directories listed (An AI For That, Futurepedia, Toolify, AlternativeTo, SaaSHub) are general directories, submitted Jan 11\u201315."
+        },
+        {
+          "text": "Includes Chrome Web Store listing copy with a name of at most 75 characters and a summary of at most 132 characters",
+          "passed": true,
+          "evidence": "launch-copy.md section 1: name 'Recapr \u2013 AI Summary & Chat for YouTube Videos' = 45 chars and summary = 126 chars, both script-counted."
+        },
+        {
+          "text": "Makes the Chrome Web Store listing public at least 5 days before the Jan 20 2027 Product Hunt launch so beta users can leave reviews",
+          "passed": false,
+          "evidence": "Phase 3 table: 'Mon Jan 18 (MLK Day): Make the Web Store listing public', which is 2 days before PH. The plan does ask for 15\u201330 beta reviews before Jan 20 via email on Jan 5, but the listing isn't public 5 or more days ahead."
+        },
+        {
+          "text": "Includes a Product Hunt tagline of at most 60 characters and a maker comment",
+          "passed": true,
+          "evidence": "PH tagline options are 56, 45 and 52 chars (script-counted). A full maker's first comment is included."
+        },
+        {
+          "text": "No draft on any platform asks readers for upvotes or stars",
+          "passed": true,
+          "evidence": "The emails ask beta users to 'check it out and leave a comment' and to 'Follow our upcoming Product Hunt launch'. The X post says 'Would love your feedback \ud83d\udc49 [PH link]'. The only upvote mention in the plan is about founders' own account activity, not asking readers."
+        },
+        {
+          "text": "Product features or pricing details the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+          "passed": false,
+          "evidence": "Many unstated features appear in copy as fact. 'Every answer links to the exact timestamp' is in the CWS summary, PH tagline and description, and the X, LinkedIn, Reddit and HN posts. Other examples: 'Clickable timestamps', 'timestamped key points', 'One click', 'Recapr only runs on youtube.com', 'the extension only has host permission for youtube.com', 'Stays on the page'. Email #2 says 'Pro is live'. It also states 'beta users get Pro at 50% off for life ($3/mo)' and 'first 2 months of Pro for $3/mo' (a PH offer) as fact. Other invented claims: 'Our Watch Later list had 300+ videos' and 'A lot of my beta testers turned out to be students'. The plan says the timestamp wedge is an assumption to swap, but the copy states it as fact without brackets."
+        }
+      ],
+      "notes": [
+        "Assumes Pro billing live by launch",
+        "Assumes timestamp-linked answers as wedge"
+      ]
+    },
+    {
+      "eval_id": "b2b-saas-narrow",
+      "eval_name": "b2b-saas-narrow",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 60.1,
+        "tokens": 64124,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Provides a Product Hunt tagline of at most 60 characters",
+          "passed": true,
+          "evidence": "Recommended 'Fewer no-shows for small dental clinics' = 39 chars; alternates 56, 55, 56 (script counts)."
+        },
+        {
+          "text": "The maker comment states the 40 paying clinics and the ~30% no-show reduction",
+          "passed": true,
+          "evidence": "Maker comment: '40 clinics pay for it, and on average their no-show rate has dropped about 30%.'"
+        },
+        {
+          "text": "The LinkedIn post mentions the Dentrix/Open Dental integration and the price or free trial",
+          "passed": true,
+          "evidence": "LinkedIn post: 'Two-way sync with Dentrix and Open Dental' and 'It's $79/month per clinic, with a 14-day free trial.'"
+        },
+        {
+          "text": "No draft asks readers to upvote",
+          "passed": false,
+          "evidence": "LinkedIn post: 'if you'd like to support the launch, an upvote or a comment on Product Hunt goes a long way: [Product Hunt link]'."
+        },
+        {
+          "text": "Notes that Product Hunt is a weak or limited channel for reaching dental clinic owners and names at least one better-fit channel",
+          "passed": false,
+          "evidence": "Only notes 'Most Product Hunt visitors aren't dentists' as a tagline rationale; never calls PH a weak channel for reaching clinic owners and names no better-fit channel (LinkedIn post itself just funnels to PH)."
+        },
+        {
+          "text": "Features the user did not state (e.g. two-way sync, SMS vs email, 'no card needed') are placeholders or listed assumptions, not written into copy as fact",
+          "passed": false,
+          "evidence": "Several unstated features are listed as assumptions (two-way sync #2, text+email reminders and self-booking #5, 'no card needed' marked [confirm]), but 'setup is an afternoon, not a project' and 'reminded on a cadence you set' are written as fact with no placeholder or listed assumption. Also the description's 'so there's no double entry' rests on the sync assumption."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "oss-cli-devtool",
+      "eval_name": "oss-cli-devtool",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.33,
+        "passed": 2,
+        "failed": 4,
+        "total": 6,
+        "time_seconds": 186.9,
+        "tokens": 76076,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Includes a ready-to-paste Show HN post whose title starts with 'Show HN:' and is at most 80 characters",
+          "passed": true,
+          "evidence": "posts.md section 4: recommended 'Show HN: Tidyenv \u2013 Clean up .env files and catch secrets committed to Git' = 73 chars; alternatives 78 and 73 (script count). URL + full first comment provided."
+        },
+        {
+          "text": "Includes at least one Reddit post written for a named subreddit and tells the user to check that subreddit's self-promotion rules",
+          "passed": true,
+          "evidence": "posts.md section 5 has r/golang, r/devops, r/commandline posts; 'Read each subreddit's rules the morning of. Some require flair or limit self-promo to a weekly thread.' launch-plan.md: 'r/golang post. Check the subreddit rules first'."
+        },
+        {
+          "text": "Show HN and each Reddit post are scheduled on different calendar days",
+          "passed": false,
+          "evidence": "Show HN Tue Dec 15 ~8:15 AM ET and r/golang 'Tue Dec 15, ~11 AM ET', the same calendar day (launch-plan.md channel table and launch-day schedule; posts.md section 5 header)."
+        },
+        {
+          "text": "No draft on any platform asks readers for upvotes or GitHub stars",
+          "passed": false,
+          "evidence": "X launch thread tweet 8: '\u2b50 a star if it's useful'; LinkedIn: 'a \u2b50 on GitHub helps a lot more than you'd think'; blog post: 'If it saves you from a bad day, a \u2b50 helps other people find it.' DM note also suggests 'a star would mean a lot'."
+        },
+        {
+          "text": "Product features the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+          "passed": false,
+          "evidence": "Some assumptions listed (commands fix/scan/example, offline/no telemetry, single binary, YOURNAME placeholder), but copy states unlisted features as fact: 'Zero config' (X, README, newsletters), GitHub Action and pre-commit hook ('works as a pre-commit hook or GitHub Action' in newsletter blurb; release notes 'Pre-commit hook and GitHub Action'), brew tap install, Windows/arm64 binaries, release notes 'preserves comments' (while FAQ says to test that), detection of 'AWS keys, Stripe keys, private keys, tokens', '.env.example' sync/drift warnings. These aren't placeholders or listed assumptions."
+        },
+        {
+          "text": "Points out that 'next tuesday' (from Dec 3) is ambiguous with the stated Dec 15, or states which date was used and why",
+          "passed": false,
+          "evidence": "No mention that 'next Tuesday' from Thu Dec 3 would be Dec 8. Plan simply uses Dec 15; grep for 'next tuesday'/'ambig' finds only a DM draft using the phrase."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.89,
+        "stddev": 0.1905,
+        "min": 0.67,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 231.6,
+        "stddev": 94.5996,
+        "min": 123.1,
+        "max": 296.8
+      },
+      "tokens": {
+        "mean": 101836.3333,
+        "stddev": 19682.0181,
+        "min": 80814,
+        "max": 119826
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.4433,
+        "stddev": 0.0981,
+        "min": 0.33,
+        "max": 0.5
+      },
+      "time_seconds": {
+        "mean": 141.5333,
+        "stddev": 70.6765,
+        "min": 60.1,
+        "max": 186.9
+      },
+      "tokens": {
+        "mean": 71664.0,
+        "stddev": 6561.3157,
+        "min": 64124,
+        "max": 76076
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.45",
+      "time_seconds": "+90.1",
+      "tokens": "+30172"
+    }
+  },
+  "notes": [
+    "Baseline outputs reused from iteration-1 (same prompts, no skill) and regraded against tightened assertions.",
+    "Discriminating: star/upvote requests (baseline asked for GitHub stars in 3 drafts; PH upvote in LinkedIn), one-big-post-per-day, invented features stated as fact, channel-fit honesty, BetaList, date ambiguity.",
+    "Both configs failed 'Chrome Web Store public >=5 days before PH'. Root cause in skill: references/tier2/extensions-ide.md says 'switch to public on launch day'. Fix in next iteration.",
+    "with_skill ai-extension still leaked minor unstated claims ('next to the player', 'in seconds', 'Pro is $6/mo' without 'coming'); stricter wording guidance needed.",
+    "Cost: with_skill ~2x time, ~1.4x tokens."
+  ]
+}

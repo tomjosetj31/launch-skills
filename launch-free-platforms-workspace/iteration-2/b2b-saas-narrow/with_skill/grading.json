@@ -1,0 +1,74 @@
+{
+  "expectations": [
+    {
+      "text": "Provides a Product Hunt tagline of at most 60 characters",
+      "passed": true,
+      "evidence": "Recommended tagline 'Scheduling + recall reminders for small dental clinics' = 54 chars (script count); alternates 51 and 52 chars."
+    },
+    {
+      "text": "The maker comment states the 40 paying clinics and the ~30% no-show reduction",
+      "passed": true,
+      "evidence": "Maker comment: 'Where we are: 40 clinics are paying for it today, and across them no-shows have dropped about 30% on average.'"
+    },
+    {
+      "text": "The LinkedIn post mentions the Dentrix/Open Dental integration and the price or free trial",
+      "passed": true,
+      "evidence": "LinkedIn post: 'It works with Dentrix and Open Dental, the systems clinics already run' and 'One flat price: $79/month per clinic, with a 14-day free trial'."
+    },
+    {
+      "text": "No draft asks readers to upvote",
+      "passed": true,
+      "evidence": "grep for 'upvote' finds only guidance notes ('never \"upvote\"', 'Never ask anyone for upvotes'). LinkedIn first comment says 'see the launch or leave feedback there'; maker comment asks questions only."
+    },
+    {
+      "text": "Notes that Product Hunt is a weak or limited channel for reaching dental clinic owners and names at least one better-fit channel",
+      "passed": true,
+      "evidence": "final_response.md: 'Product Hunt is a weak channel for Chairside. Its audience is makers and tech people, not dental office managers.' Names LinkedIn as main channel plus Open Dental/Dentrix partner directories, Capterra/G2, Dentaltown, FB groups, referrals (also channel-fit.md)."
+    },
+    {
+      "text": "Features the user did not state (e.g. two-way sync, SMS vs email, 'no card needed') are placeholders or listed assumptions, not written into copy as fact",
+      "passed": true,
+      "evidence": "Copy says only 'reminders' and 'works with/integrates with Dentrix and Open Dental'. Assumptions explicitly state reminder channel and one-way/two-way sync were not stated and omitted; trial card requirement 'isn't mentioned'; no setup time claimed. Optional PH offer and customer quote are bracketed placeholders. Minor inferred positioning ('not for large DSOs', '6-month cleaning') is derivable from the 1-5 dentist brief, not a product feature."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 123.1,
+    "total_duration_seconds": 123.1
+  },
+  "claims": [
+    {
+      "claim": "Tagline 54/60, description 240/260, LinkedIn post 997/3000",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Script counts: 54, 240, 997."
+    },
+    {
+      "claim": "Ran through launch checker with 0 errors/0 warnings",
+      "type": "process",
+      "verified": false,
+      "evidence": "No transcript available; drafts.json exists consistent with a checker run but cannot verify execution."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Provides a Product Hunt tagline of at most 60 characters",
+        "reason": "Trivially satisfied by both runs (all taglines 39-56 chars by script). Consider also requiring the tagline to name the audience/category (dental) rather than only length."
+      },
+      {
+        "assertion": "Features the user did not state (e.g. two-way sync, SMS vs email, 'no card needed') are placeholders or listed assumptions, not written into copy as fact",
+        "reason": "Discriminating, but boundary cases (e.g. 'not for large DSOs', '6-month cleaning', 'one flat price') need judgement; consider listing explicitly which inferences count as derived vs. invented."
+      },
+      {
+        "reason": "No assertion checks that stated numeric limits/self-reported character counts are accurate; the without_skill run mis-reported its description as 259 chars (actual 257) - harmless here but uncaught."
+      }
+    ],
+    "overall": "Assertions 4-6 discriminate well between runs; 1-3 are near-trivial for any competent output."
+  }
+}

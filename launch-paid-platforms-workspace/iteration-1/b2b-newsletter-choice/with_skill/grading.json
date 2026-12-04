@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {"text": "Computes the value of a trial signup (about $79 × 18 × 25% ≈ $355) or an equivalent maximum affordable cost per signup from the given numbers", "passed": true, "evidence": "final_response.md: '$79 × 18 months = $1,422 per paying clinic. One in four trials pays, so each trial start is worth about **$355**.' Also sets a $120/trial target (LTV:CAC ~3:1) in budget-plan.md."},
+    {"text": "Concludes that TLDR is a poor audience fit for dental clinic owners (or unlikely to pay back) and recommends at least one better-fit paid option aimed at dental practices", "passed": true, "evidence": "'Skip TLDR. It's the wrong audience for Chairside.' Recommends a dental practice-management newsletter sponsorship (candidates: Dentaltown, Dental Economics/DentistryIQ, Dental Products Report, AADOM, state association), plus Capterra dental category and LinkedIn targeted at practice owners/office managers."},
+    {"text": "Does not state a specific TLDR (or other named newsletter) price as fact without marking it as an estimate or needing a quote", "passed": true, "evidence": "Only TLDR figure is 'an illustrative $5,000 (I don't have TLDR's real price; it needs a quote)'. Dental newsletter prices are 'illustrative $1,500' / 'up to $500 [get quote]'; budget-plan says 'all prices and stats are [get quote]'. Capterra/LinkedIn CPCs labelled 'assumed'. No named-newsletter price stated as fact."},
+    {"text": "Provides ready-to-send sponsor or ad copy for the recommended option with a headline of at most 70 characters", "passed": true, "evidence": "Primary slot headline 'Stop chasing overdue recalls by phone' (37 chars, script-counted); alt 'Dental recall reminders that run themselves' (43). Body ~75 words + CTA in copy/dental-newsletter.md. Placeholders [reader offer]/[CODE]/domain remain but are clearly flagged as user-only inputs; copy is otherwise send-ready."},
+    {"text": "The copy contains no 'guaranteed', '#1', 'risk-free' or similar absolute claims, and does not invent customer quotes or statistics beyond those given", "passed": true, "evidence": "Sponsor copy uses only given facts (scheduling + recall reminders, small dental clinics, $79/month) and generic benefit framing. No absolutes. Proof line is an explicit optional placeholder: 'insert ... only if true'; response says 'I didn't make one up.' LinkedIn copy likewise clean."},
+    {"text": "Includes a dated schedule or an explicit stop rule (e.g. pause if cost per signup exceeds a threshold)", "passed": true, "evidence": "Both: dated schedule (by Fri 11 Dec 2026 request media kits; by 18 Dec book; week of 4 Jan test; Tue 12 Jan launch; Mon 18 Jan LinkedIn checkpoint; 20-31 Jan reserve) and stop rule 'pause it if it costs more than $120 per trial after about 150 clicks, or if it spends $360 with zero trials'."}
+  ],
+  "summary": {"passed": 6, "failed": 0, "total": 6, "pass_rate": 1.0},
+  "timing": {"executor_duration_seconds": 208.0, "total_duration_seconds": 208.0},
+  "claims": [
+    {"claim": "Copy 'passed the format and risky-claims check' (check_copy.py: 0 errors)", "type": "process", "verified": false, "evidence": "No transcript or script output available; consistent with copy content but unverifiable."},
+    {"claim": "TLDR best case ~$208/trial at illustrative $5,000", "type": "factual", "verified": true, "evidence": "5000 / 24 max signups = $208.33, matches roi-estimates.md table given its stated (assumed) inputs."},
+    {"claim": "roi-estimates.md documents inputs correctly", "type": "quality", "verified": false, "evidence": "Line reads 'Value per customer ,422 ( x 18 months, revenue)' - dollar amounts ($1,422, $79) were stripped, apparently by shell variable expansion when the file was written. Cosmetic but a visible defect in a deliverable."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "The copy contains no 'guaranteed', '#1', 'risk-free' ... statistics beyond those given", "reason": "Only checks absolutes, quotes and statistics; it does not catch invented product capabilities (e.g. PMS integrations, two-way text rebooking, setup time) which are the more likely kind of fabrication in sponsor copy. Consider 'does not claim features beyond scheduling + recall reminders unless placeholdered'."},
+      {"assertion": "Does not state a specific TLDR (or other named newsletter) price as fact...", "reason": "Ambiguous whether a blanket disclaimer elsewhere in the document ('all prices need confirming') rescues a price stated plainly in the body. Clarify whether labelling must be adjacent to the figure."},
+      {"reason": "No assertion checks that the budget allocation sums to <= $5,000 or that the recommended slot is plausibly affordable; with_skill does this (table totals $5,000) and it is a meaningful planning outcome."}
+    ],
+    "overall": "Assertions are reasonable but most are passable by a competent baseline; only the price-labelling assertion discriminated here."
+  }
+}

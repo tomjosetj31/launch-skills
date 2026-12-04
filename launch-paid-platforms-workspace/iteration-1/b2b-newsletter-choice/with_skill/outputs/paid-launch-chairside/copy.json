@@ -1,0 +1,44 @@
+[
+  {
+    "platform": "newsletter",
+    "field": "headline",
+    "note": "primary slot, option A",
+    "text": "Dental recall reminders that run themselves"
+  },
+  {
+    "platform": "newsletter",
+    "field": "headline",
+    "note": "primary slot, option B",
+    "text": "Stop chasing overdue recalls by phone"
+  },
+  {
+    "platform": "newsletter",
+    "field": "body",
+    "note": "primary slot",
+    "text": "Every overdue recall patient is a visit your front desk meant to call about and never got to. Chairside is scheduling and recall reminders built for small dental clinics: appointments and recalls live in one place, and reminders go out on schedule instead of waiting for someone to work the list. It's $79 a month. We're launching this month, and readers get [reader offer, e.g. a 30-day trial instead of 14] with code [CODE]."
+  },
+  {
+    "platform": "newsletter",
+    "field": "cta",
+    "note": "primary slot",
+    "text": "Start your free trial"
+  },
+  {
+    "platform": "newsletter",
+    "field": "body",
+    "note": "secondary/classified test",
+    "text": "Chairside: scheduling and recall reminders for small dental clinics, so overdue recalls stop living on a sticky note. $79/month. New this month; readers get [reader offer] with code [CODE]."
+  },
+  {
+    "platform": "linkedin_ad",
+    "field": "intro_text",
+    "note": "LinkedIn test",
+    "text": "Small dental clinic? Overdue recalls are visits waiting to be booked. Chairside does scheduling and recall reminders for $79/month. Try it free."
+  },
+  {
+    "platform": "linkedin_ad",
+    "field": "headline",
+    "note": "LinkedIn test",
+    "text": "Scheduling + recall reminders for small dental clinics"
+  }
+]

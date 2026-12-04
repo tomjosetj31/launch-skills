@@ -1,0 +1,26 @@
+  hackernews.title: 78 chars
+  hackernews.title: 75 chars
+  hackernews.title: 78 chars
+  hackernews.first_comment: 1187 chars
+  reddit.title: 109 chars
+  reddit.body: 449 chars
+  reddit.title: 111 chars
+  reddit.body: 656 chars
+  reddit.title: 88 chars
+  reddit.body: 356 chars
+  reddit.title: 79 chars
+  reddit.body: 113 chars
+  x.post: 200 chars
+  x.post: 276 chars
+  x.post: 242 chars
+  x.thread_post: 86 chars
+  x.thread_post: 21 chars
+  x.thread_post: 142 chars
+  x.thread_post: 176 chars
+  x.post: 212 chars
+  github.repo_description: 92 chars
+  directory.one_liner: 47 chars
+  directory.description: 262 chars
+
+
+23 drafts checked — 0 error(s), 0 warning(s). Limits last verified: 2026-12 (general knowledge, unverified against live forms)

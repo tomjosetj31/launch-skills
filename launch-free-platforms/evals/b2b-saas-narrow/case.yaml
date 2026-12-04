@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: b2b-saas-narrow
+expected_outcome: |
+  Delivers exactly the three requested pieces (PH tagline ≤60 chars, maker comment, LinkedIn post) in platform-native tone using the given facts and proof, without asking for upvotes, and optionally notes honestly that Product Hunt is a weak channel for dental clinic buyers and suggests better-fit channels briefly.

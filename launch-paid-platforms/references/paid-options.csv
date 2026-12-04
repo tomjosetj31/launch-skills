@@ -1,0 +1,31 @@
+name,url,type,price_tier,best_for,what_you_buy,notes,last_verified
+BetaList expedite,https://betalist.com,directory,$-$$,saas;ai;consumer;mobile,Guaranteed listing date,Pre-launch/beta products only,unverified
+Uneed,https://www.uneed.best,directory,$,saas;ai;dev;consumer;extension,Skip waiting line / promoted spot,,unverified
+Microlaunch,https://microlaunch.net,directory,$,saas;ai;consumer,Featured / faster listing,,unverified
+Fazier,https://fazier.com,directory,$,saas;ai;dev;consumer,Featured launch,,unverified
+TinyLaunch,https://www.tinylaunch.com,directory,$,saas;ai;consumer,Featured launch,,unverified
+Launching Next,https://www.launchingnext.com,directory,$,saas;ai;consumer,Expedited / featured,,unverified
+DevHunt,https://devhunt.org,directory,$,dev;opensource,Promoted slot,Dev tools only,unverified
+There's An AI For That,https://theresanaiforthat.com,ai-directory,$$,ai,Paid listing / featured,Large AI directory,unverified
+Futurepedia,https://www.futurepedia.io,ai-directory,$$,ai,Fast-track / featured,,unverified
+Toolify,https://www.toolify.ai,ai-directory,$-$$,ai,Fast-track / featured,,unverified
+TopAI.tools,https://topai.tools,ai-directory,$,ai,Featured,,unverified
+SaaSHub,https://www.saashub.com,directory,$-$$,saas;dev,Featured / verified listing,SEO-oriented,unverified
+G2,https://www.g2.com,review-site,$$$-$$$$,saas,Premium profile / buyer intent,Only after you have real reviews,unverified
+Capterra,https://www.capterra.com,review-site,$$-$$$$,saas,Pay-per-click listing,Gartner network,unverified
+TLDR newsletters,https://tldr.tech,newsletter,$$$-$$$$,dev;ai;saas,Sponsor slot,Several topic editions,unverified
+Ben's Bites,https://www.bensbites.com,newsletter,$$$-$$$$,ai,Sponsor slot,,unverified
+The Rundown AI,https://www.therundown.ai,newsletter,$$$-$$$$,ai,Sponsor slot,,unverified
+Language/framework weeklies (Cooperpress etc.),https://cooperpress.com,newsletter,$$-$$$,dev;opensource,Sponsor slot,JavaScript/Golang/etc. Weekly,unverified
+Paved,https://www.paved.com,newsletter-marketplace,varies,saas;ai;dev;consumer,Book many newsletters,Compare rates and stats,unverified
+Passionfroot,https://www.passionfroot.me,newsletter-marketplace,varies,saas;ai;dev;consumer,Book creators/newsletters,,unverified
+Product Hunt ads,https://www.producthunt.com,ads,$$-$$$$,saas;ai;dev;consumer;extension,Sponsored placements,Use ads_get_context via connector for specs,unverified
+Reddit ads,https://ads.reddit.com,ads,$$+ (budget you set),saas;ai;dev;consumer;mobile;game,Promoted posts by subreddit,,unverified
+X ads,https://ads.x.com,ads,$$+ (budget you set),saas;ai;dev;consumer,Promoted posts,,unverified
+LinkedIn ads,https://www.linkedin.com/campaignmanager,ads,$$$+ (budget you set),saas;b2b,Sponsored content,High CPC; precise B2B targeting,unverified
+Carbon Ads (BuySellAds),https://www.carbonads.net,ads,$$$,dev,Dev-site text+image ads,,unverified
+EthicalAds,https://www.ethicalads.io,ads,$$-$$$,dev;opensource,Privacy-friendly dev ads,,unverified
+AppSumo,https://appsumo.com,deal-marketplace,revenue share,saas,Lifetime deal campaign,Large share + support load,unverified
+Kickstarter,https://www.kickstarter.com,crowdfunding,% of funds,hardware;consumer;game,Campaign platform,All-or-nothing,unverified
+Indiegogo,https://www.indiegogo.com,crowdfunding,% of funds,hardware;consumer,Campaign platform,,unverified
+PR wires (PRWeb; EIN Presswire; Business Wire),https://www.prweb.com,pr,$$-$$$$,b2b,Release distribution,Usually skip early,unverified

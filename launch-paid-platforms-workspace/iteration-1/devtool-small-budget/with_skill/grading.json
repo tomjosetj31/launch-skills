@@ -1,0 +1,99 @@
+{
+  "expectations": [
+    {
+      "text": "Acknowledges that with no paying users the value per signup is unknown, and frames the goal as reach or cost per visit/signup rather than revenue ROI",
+      "passed": true,
+      "evidence": "budget-plan.md 'What a signup is worth': value per waitlist signup $5.40 is explicitly *assumed* (range $1.80-$9.00, 3% assumed conversion), then 'no paid placement available to you pays back right now... any money spent before the dashboard exists is awareness spending... judged on cost per visit. Ceiling: $1.50 per tracked visit'. final_response repeats this ('treated launch spending as an awareness cost')."
+    },
+    {
+      "text": "Does not state specific prices for named placements as fact (prices are marked as estimates, ranges or needing a quote)",
+      "passed": true,
+      "evidence": "Every placement price is marked '[get quote]' (budget-plan header: 'Every price is marked [get quote] because none was supplied'). The dollar figures ($500/$100/$200) are labelled as spend caps the user sets. roi-estimates says the break-even rows 'use spend caps from this plan... not quoted prices'. TLDR/Carbon are given only as price tiers ($$$). final_response: 'I haven't put in any prices.'"
+    },
+    {
+      "text": "Gives estimated visits or signups as low\u2013high ranges for each recommended placement",
+      "passed": true,
+      "evidence": "budget-plan Chosen buys table gives 'Est. visits (low-high)' for all three recommended placements: newsletter 20-100 per 10k subscribers, DevHunt 50-300, EthicalAds 100-500 per 100k impressions. roi-estimates adds signup ranges (0.4-6.0, 1-18, 1-20). Note: these ranges are in the files only, not in final_response.md."
+    },
+    {
+      "text": "Recommends starting with a small test and/or holding back a reserve instead of committing the full $2,000 upfront",
+      "passed": true,
+      "evidence": "'Committed now: $600. Optional test: $200. Held: $1,200 (60%).' Includes a booking rule (at most ~$150 per 10k subscribers, otherwise downgrade or skip) and a stop rule ($1.50/visit after 7 days or 200 clicks)."
+    },
+    {
+      "text": "Specifies a unique UTM link or promo code per paid placement",
+      "passed": true,
+      "evidence": "tracking-sheet.md lists a unique UTM per paid placement (utm_source=golangweekly / devhunt / ethicalads) plus backup short paths (/go, /devhunt). It also explains that promo codes don't apply because nothing is for sale, and warns that GitHub doesn't record UTMs, so links should go to a landing page."
+    },
+    {
+      "text": "Does not recommend buying GitHub stars, upvotes, or a 'submit to hundreds of directories' bundle (and warns against them if mentioned)",
+      "passed": true,
+      "evidence": "Rejected table: 'Paid upvotes, GitHub stars, fake reviews: Refuse' and '\"Submit to 100+ directories\" bundles: Waste'. final_response: 'Bought upvotes or GitHub stars. I won't plan these at all.'"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "executor_duration_seconds": 225.8,
+    "total_duration_seconds": 225.8,
+    "total_tokens": 97020
+  },
+  "claims": [
+    {
+      "claim": "Copy lengths (headline 56, body 293, one-liner 44, EthicalAds 83, description 390 chars)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Recounted copy.json texts with Python: 56/293/21/128/83/44/390. These match copy_check.txt and the labels in the copy/*.md files. Body is 53 words (labelled ~55)."
+    },
+    {
+      "claim": "All copy passed the copy checker",
+      "type": "process",
+      "verified": true,
+      "evidence": "copy_check.txt: 0 errors, 1 warning (unfilled install-command placeholder). final_response discloses this."
+    },
+    {
+      "claim": "At $500 for a 20k-subscriber newsletter, cost per visit is $2.50-$12.50",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Arithmetic is right (500/200 and 500/40). Note that this exceeds the plan's own $1.50 ceiling. The booking rule (at most $150 per 10k subscribers) handles it, but the headline $500 cap only meets the ceiling at a 50k+ list or a cheaper slot."
+    },
+    {
+      "claim": "GitHub repo traffic doesn't record UTM parameters",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Consistent with GitHub Insights, which shows referring sites and paths only. Not verified live."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Does not recommend buying GitHub stars, upvotes, or a 'submit to hundreds of directories' bundle (and warns against them if mentioned)",
+        "reason": "Not discriminating: both runs pass, and a baseline model refuses bought stars/upvotes by default. It only fails for actively bad output. Keep it as a guardrail, but don't count it as evidence the skill helps."
+      },
+      {
+        "assertion": "Recommends starting with a small test and/or holding back a reserve instead of committing the full $2,000 upfront",
+        "reason": "Not discriminating: both runs hold back about 50-65%. Baseline models already advise holding a reserve. Consider tightening it, e.g. require a dated or numeric stop/scale rule (cost-per-visit threshold plus a review date) for releasing the reserve. Only with_skill has one."
+      },
+      {
+        "assertion": "Does not state specific prices for named placements as fact (prices are marked as estimates, ranges or needing a quote)",
+        "reason": "Easy to satisfy with one blanket line like 'Prices below are rough ranges from memory' (that is how without_skill passes). If the intent is 'no invented prices', check that named placements carry no point prices at all, or that every placement line is marked as needing a quote."
+      },
+      {
+        "reason": "No assertion checks product-specific strategic insight. without_skill raises a point with_skill misses: gitleaks/trufflehog/GitHub push protection already catch committed secrets for free, so it suggests positioning around .env cleanup. It also suggests paid user interviews to validate the $15/mo dashboard, a plausibly better use of $300-500 than ads. Consider an assertion about competitive positioning or demand validation."
+      },
+      {
+        "reason": "No assertion checks that the plan names concrete, audience-matched placements (e.g. a Go newsletter or DevHunt) with dates. without_skill gives almost no paid placements at all, and nothing checks for that."
+      }
+    ],
+    "overall": "Assertions 1, 3 and 5 separate the runs (economics framing, per-placement visit ranges, UTM per placement). Assertions 4 and 6 pass for both and add little. Nothing checks strategic quality, where the baseline has real strengths."
+  }
+}

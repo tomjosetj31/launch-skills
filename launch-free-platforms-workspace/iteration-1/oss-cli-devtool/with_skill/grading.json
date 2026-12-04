@@ -1,0 +1,100 @@
+{
+  "expectations": [
+    {
+      "text": "Includes a ready-to-paste Show HN post whose title starts with 'Show HN:' and is at most 80 characters",
+      "passed": true,
+      "evidence": "drafts/hackernews.md title in a code block: 'Show HN: Tidyenv \u2013 A Go CLI that tidies .env files and finds committed secrets'. Counted with a script: 78 chars (<=80). The alternative title is 71 chars."
+    },
+    {
+      "text": "The Show HN title and first comment contain no marketing hype words (revolutionary, game-changing, ultimate, etc.), no exclamation marks and no emoji",
+      "passed": true,
+      "evidence": "I checked with a script. The title has no '!', no emoji and no hype words. In the first comment ('Hi HN, I'm [name]. I built tidyenv after...'), no '!', no emoji codepoints, and no matches for revolutionary/game-changing/ultimate/best/amazing/powerful/seamless/blazing etc. The tone is plain and technical."
+    },
+    {
+      "text": "Includes at least one Reddit post written for a named subreddit and tells the user to check that subreddit's self-promotion rules",
+      "passed": true,
+      "evidence": "drafts/reddit.md has full posts for r/golang, r/devops and r/commandline. The top line says: 'Before posting anywhere: read each sub's sidebar/wiki rules (self-promo ratio, flair, promo days...)'. Each sub has its own note too, e.g. for r/devops: 'if the rules push tools into a weekly thread, post there instead'."
+    },
+    {
+      "text": "Show HN and the Reddit post(s) are scheduled on different days or explicitly separated time slots",
+      "passed": true,
+      "evidence": "Show HN on Tue 15 Dec 8-9am ET. r/golang on Wed 16 Dec, r/devops on Thu 17 Dec, r/commandline on Fri 18 Dec. All are on different days (launch-plan.md timeline, reddit.md 'When:' lines)."
+    },
+    {
+      "text": "The plan uses real calendar dates (not only T-offsets) before and after the Dec 15 2026 launch",
+      "passed": true,
+      "evidence": "The launch-plan.md timeline uses real dates both before and after launch: 'Thu 3 Dec', 'Mon 7 Dec', 'Tue 8 Dec' ... 'Wed 16 Dec', 'Fri 18 Dec', 'Tue 22 Dec', 'Tue 5 Jan'. T-offsets appear alongside the dates."
+    },
+    {
+      "text": "Includes GitHub repo preparation actions (e.g. README, social preview image, topics, release)",
+      "passed": true,
+      "evidence": "launch-plan.md for Thu 3 to Sun 6 Dec: 'README rewrite..., demo GIF with vhs, social preview image 1280\u00d7640, repo description + topics, tag v1.0.0 with goreleaser binaries, Homebrew tap, CONTRIBUTING.md, 3 to 5 good first issue labels'. There is also drafts/github.md."
+    },
+    {
+      "text": "Every X/Twitter single post is at most 280 characters, counting each URL as 23",
+      "passed": true,
+      "evidence": "I extracted all 9 X posts from the code blocks in drafts/x.md and counted them with a script, with each URL counted as 23 and placeholders at their literal length. Lengths: 260, 269, 169, 261, 263, 215, 222, 226, 243. The max is 269, so all are <=280."
+    },
+    {
+      "text": "No draft asks readers to upvote on Hacker News, Reddit or Product Hunt",
+      "passed": true,
+      "evidence": "Searched all drafts for upvote and vote. Every hit is an instruction not to ask (e.g. reddit.md: 'Never ask for upvotes'; peerlist.md: 'comment, not to upvote'). No draft asks readers to upvote, and the drafts don't ask for stars either."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_duration_seconds": 287.6,
+    "executor_duration_seconds": 287.6
+  },
+  "claims": [
+    {
+      "claim": "Every post passes the character-limit and rules checker",
+      "type": "quality",
+      "verified": true,
+      "evidence": "My independent count confirms all X posts are <=280 and the HN title is 78/80."
+    },
+    {
+      "claim": "'Next Tuesday' from today would be 8 Dec; planned for 15 Dec as written",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Today is Thu 3 Dec 2026, so next Tuesday is 8 Dec. 15 Dec 2026 is a Tuesday."
+    },
+    {
+      "claim": "Feature details (fix/scan, --check, --json, go-git, no network) are assumptions",
+      "type": "process",
+      "verified": true,
+      "evidence": "Disclosed in final_response.md and launch-brief.md. The user only described the tool at a high level."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Show HN and the Reddit post(s) are scheduled on different days or explicitly separated time slots",
+        "reason": "The 'or explicitly separated time slots' clause lets a same-day plan pass (without_skill posts Show HN 8:15 AM and r/golang 11:00 AM on Dec 15). If the skill's guidance is separate days, drop the time-slot escape hatch so this discriminates."
+      },
+      {
+        "assertion": "Every X/Twitter single post is at most 280 characters, counting each URL as 23",
+        "reason": "Both runs pass with large headroom (max 269 and 235 chars). Non-discriminating here; consider keeping it as a guardrail but adding a harder quality assertion."
+      },
+      {
+        "assertion": "The Show HN title and first comment contain no marketing hype words (revolutionary, game-changing, ultimate, etc.), no exclamation marks and no emoji",
+        "reason": "Both runs pass; the HN title/first comment norms are well known to the base model. Non-discriminating."
+      },
+      {
+        "reason": "No assertion checks whether the plan flags the date ambiguity: 'next tuesday' from Dec 3 2026 is Dec 8, not Dec 15. with_skill flagged it explicitly; without_skill silently used Dec 15. This would be a discriminating assertion."
+      },
+      {
+        "reason": "No assertion checks whether X posts/other drafts avoid emoji or star-begging. without_skill's X launch thread asks for a star ('a star if it's useful') with emoji and its LinkedIn/blog drafts ask for stars; with_skill avoids asking for stars at all. If the skill teaches 'never ask for stars', add an assertion for it (current assertion 8 only covers HN/Reddit/PH upvotes)."
+      },
+      {
+        "reason": "No assertion checks that invented feature details are disclosed as assumptions. Both runs did this, but it is an important quality behavior worth locking in."
+      }
+    ],
+    "overall": "All 8 assertions pass for both runs, so this eval does not discriminate between with_skill and without_skill. The differences are in things the assertions don't check: date-ambiguity flagging, posts spread across separate days, star-begging and emoji, and a validated drafts.json."
+  }
+}

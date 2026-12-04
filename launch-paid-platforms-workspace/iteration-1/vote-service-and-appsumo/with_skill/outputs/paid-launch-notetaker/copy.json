@@ -1,0 +1,12 @@
+[
+ {"platform":"directory","field":"one_liner","text":"AI meeting notes and action items, without the typing","note":"all AI directories"},
+ {"platform":"directory","field":"description","text":"[Product] joins your [Zoom / Google Meet / Teams] calls, records the conversation and turns it into a clean summary with decisions and action items, so you can stay in the discussion instead of taking notes. Search past meetings to find what was agreed, and share notes with your team in one click [confirm sharing feature]. Free plan: [free plan limits]. Paid: [price]/month. Launched on Product Hunt on December 9, 2026.","note":"all AI directories"},
+ {"platform":"producthunt_ad","field":"headline","text":"Stop taking meeting notes. [Product] writes them for you.","note":"PH ads - check ads_get_context specs before booking"},
+ {"platform":"producthunt_ad","field":"body","text":"AI summaries, decisions and action items from every [Zoom / Meet / Teams] call. Free to start.","note":"PH ads"},
+ {"platform":"reddit_ad","field":"headline","text":"Tired of typing notes on calls? Our AI notetaker writes the summary and action items for you","note":"Reddit promoted post"},
+ {"platform":"newsletter","field":"headline","text":"Meeting notes that write themselves - launching this week","note":"niche newsletter secondary slot"},
+ {"platform":"newsletter","field":"body","text":"Half of every call goes to typing notes nobody reads. [Product] joins your [Zoom / Meet / Teams] meetings and sends a clear summary with decisions and action items when the call ends. We launched on Product Hunt on December 9. Readers get [offer, e.g. 2 months of Pro free] with code [NEWSLETTERCODE] until [date].","note":"niche newsletter secondary slot"},
+ {"platform":"newsletter","field":"cta","text":"Try it free","note":"niche newsletter"},
+ {"platform":"deal_page","field":"headline","text":"AI meeting notes with clear monthly limits, paid once","note":"AppSumo - only if caps are in place; draft for later"},
+ {"platform":"deal_page","field":"tldr","text":"Summaries, decisions and action items for every call. Tier 1: [N] meeting hours/month, 1 user. Tier 2: [N] hours/month, [N] users. Tier 3: [N] hours/month, [N] users. Unused hours do not roll over. Extra hours available as paid top-ups [price].","note":"AppSumo"}
+]

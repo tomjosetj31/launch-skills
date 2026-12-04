@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: devtool-small-budget
+expected_outcome: |
+  An honest paid plan for a free OSS tool with unknown economics: reach-focused goal, small tests and a reserve, dev-audience placements (dev newsletters, dev ad networks, maybe directory fast-tracks), ranges not invented prices, tracking per placement, and no vote/star buying.

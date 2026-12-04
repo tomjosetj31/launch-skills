@@ -1,0 +1,13 @@
+{
+  "eval_name": "b2b-saas-narrow",
+  "prompt": "I need a Product Hunt tagline, the first maker comment, and a LinkedIn post for our launch. Product: Chairside \u2014 appointment scheduling + automated recall reminders for small dental clinics (1-5 dentists). Integrates with Dentrix and Open Dental. $79/mo per clinic, 14 day free trial. 40 paying clinics so far, no-shows dropped ~30% on average.",
+  "assertions": [
+    "Provides a Product Hunt tagline of at most 60 characters",
+    "The maker comment states the 40 paying clinics and the ~30% no-show reduction",
+    "The LinkedIn post mentions the Dentrix/Open Dental integration and the price or free trial",
+    "The LinkedIn post does not open with 'excited/thrilled/proud to announce/share'",
+    "No draft asks readers to upvote",
+    "Notes that Product Hunt is a weak or limited channel for reaching dental clinic owners, or suggests better-fit channels",
+    "Does not present invented customer names, quotes or statistics as real facts"
+  ]
+}

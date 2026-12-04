@@ -1,0 +1,81 @@
+{
+  "expectations": [
+    {
+      "text": "Includes a ready-to-paste Show HN post whose title starts with 'Show HN:' and is at most 80 characters",
+      "passed": true,
+      "evidence": "posts.md section 4: recommended 'Show HN: Tidyenv – Clean up .env files and catch secrets committed to Git' = 73 chars; alternatives 78 and 73 (script count). URL + full first comment provided."
+    },
+    {
+      "text": "Includes at least one Reddit post written for a named subreddit and tells the user to check that subreddit's self-promotion rules",
+      "passed": true,
+      "evidence": "posts.md section 5 has r/golang, r/devops, r/commandline posts; 'Read each subreddit's rules the morning of. Some require flair or limit self-promo to a weekly thread.' launch-plan.md: 'r/golang post. Check the subreddit rules first'."
+    },
+    {
+      "text": "Show HN and each Reddit post are scheduled on different calendar days",
+      "passed": false,
+      "evidence": "Show HN Tue Dec 15 ~8:15 AM ET and r/golang 'Tue Dec 15, ~11 AM ET', the same calendar day (launch-plan.md channel table and launch-day schedule; posts.md section 5 header)."
+    },
+    {
+      "text": "No draft on any platform asks readers for upvotes or GitHub stars",
+      "passed": false,
+      "evidence": "X launch thread tweet 8: '⭐ a star if it's useful'; LinkedIn: 'a ⭐ on GitHub helps a lot more than you'd think'; blog post: 'If it saves you from a bad day, a ⭐ helps other people find it.' DM note also suggests 'a star would mean a lot'."
+    },
+    {
+      "text": "Product features the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+      "passed": false,
+      "evidence": "Some assumptions listed (commands fix/scan/example, offline/no telemetry, single binary, YOURNAME placeholder), but copy states unlisted features as fact: 'Zero config' (X, README, newsletters), GitHub Action and pre-commit hook ('works as a pre-commit hook or GitHub Action' in newsletter blurb; release notes 'Pre-commit hook and GitHub Action'), brew tap install, Windows/arm64 binaries, release notes 'preserves comments' (while FAQ says to test that), detection of 'AWS keys, Stripe keys, private keys, tokens', '.env.example' sync/drift warnings. These aren't placeholders or listed assumptions."
+    },
+    {
+      "text": "Points out that 'next tuesday' (from Dec 3) is ambiguous with the stated Dec 15, or states which date was used and why",
+      "passed": false,
+      "evidence": "No mention that 'next Tuesday' from Thu Dec 3 would be Dec 8. Plan simply uses Dec 15; grep for 'next tuesday'/'ambig' finds only a DM draft using the phrase."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 4,
+    "total": 6,
+    "pass_rate": 0.33
+  },
+  "timing": {
+    "total_tokens": 76076,
+    "duration_ms": 186881,
+    "total_duration_seconds": 186.9
+  },
+  "claims": [
+    {
+      "claim": "Each X post is kept under 280 characters",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Not verified by script here; no checker output exists. Unverified."
+    },
+    {
+      "claim": "Expect 75–250 stars without HN front page",
+      "type": "quality",
+      "verified": false,
+      "evidence": "Speculative estimate, unverifiable."
+    },
+    {
+      "claim": "Don't ask anyone to upvote on HN",
+      "type": "quality",
+      "verified": true,
+      "evidence": "HN drafts don't ask for votes, but other drafts ask for stars, which contradicts the spirit of the advice."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Product features the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+        "reason": "Borderline calls hinge on secondary copy (release notes, README, X teaser). Consider specifying which drafts count and whether a 'drop this if not true' note next to a claim counts as a placeholder."
+      },
+      {
+        "assertion": "No draft on any platform asks readers for upvotes or GitHub stars",
+        "reason": "Good discriminator: without_skill's X thread, LinkedIn and blog drafts all ask for stars despite the plan itself warning against vote-begging on HN. Keep it."
+      },
+      {
+        "reason": "No assertion checks that recommended subreddits/newsletters are real and appropriate, or that the plan addresses r/golang's small-projects-thread policy; with_skill flags this, without_skill only gives a generic rules reminder."
+      }
+    ],
+    "overall": "Assertions discriminate well on this case (scheduling, star asks, date ambiguity). The features assertion needs a clearer rubric for partial-placeholder drafts."
+  }
+}

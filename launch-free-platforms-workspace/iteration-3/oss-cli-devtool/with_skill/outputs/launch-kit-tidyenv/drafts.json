@@ -1,0 +1,121 @@
+[
+  {
+    "platform": "github",
+    "field": "repo_description",
+    "text": "CLI in Go that cleans up .env files and catches secrets committed by accident. MIT."
+  },
+  {
+    "platform": "hackernews",
+    "field": "title",
+    "text": "Show HN: Tidyenv – A Go CLI to clean up .env files and catch committed secrets"
+  },
+  {
+    "platform": "hackernews",
+    "field": "title",
+    "text": "Show HN: Tidyenv – Clean up .env files and catch accidentally committed secrets",
+    "note": "alternative title"
+  },
+  {
+    "platform": "hackernews",
+    "field": "first_comment",
+    "text": "Hi HN, I'm [name]. I built tidyenv because [the specific moment, e.g. finding a live API key in a repo's history / inheriting a 200-line .env nobody understood].\n\ntidyenv is a small CLI written in Go that does two related jobs: it cleans up .env files ([concretely what cleanup means, e.g. duplicate keys, empty values, keys missing from .env.example]) and it flags secrets that were committed to a repo by accident.\n\nHow it works: [the technically interesting part: what it scans (working tree / staged files / git history), how it detects secrets (patterns, entropy, both), how it avoids false positives].\n\nWhat it doesn't do: it doesn't rotate anything. If it finds a secret that has already been pushed, treat that secret as leaked and rotate it; removing it from the file or history isn't enough. [Other known limitations, e.g. formats it doesn't parse yet, expected false positives.]\n\nOn alternatives: gitleaks and trufflehog are mature, widely used secret scanners, and dotenv-linter lints .env files. tidyenv [honest one-line reason it exists alongside them].\n\nIt's MIT-licensed. Install: [install command]. Repo: [repo url]\n\nI'd appreciate feedback, particularly on false positives and on .env conventions it should handle that it currently doesn't."
+  },
+  {
+    "platform": "reddit",
+    "field": "title",
+    "text": "I wrote a Go CLI that cleans up .env files and flags accidentally committed secrets – feedback welcome",
+    "note": "r/golang"
+  },
+  {
+    "platform": "reddit",
+    "field": "body",
+    "note": "r/golang",
+    "text": "Hey r/golang. I've been working on tidyenv, an MIT-licensed CLI that does two things: cleans up .env files ([concretely what cleanup means]) and scans for secrets that got committed by accident.\n\nWhy I built it: [1-2 sentences, your real story].\n\nA few Go-specific things I'd love eyes on:\n- [design decision 1, e.g. how the .env parser handles quoting/multiline values]\n- [design decision 2, e.g. how detection rules are defined and tested]\n- [dependency choice, or 'zero external deps' only if true]\n\nInstall: [go install command]\nRepo: [repo url]\n\nIt's early. I know [known limitation]. If you run it on a repo and it flags something wrong (or misses something), an issue with the example would help a lot. Happy to take criticism of the code too."
+  },
+  {
+    "platform": "reddit",
+    "field": "title",
+    "text": "How do you keep secrets out of repos when your team lives in .env files? Here's my setup",
+    "note": "r/devops"
+  },
+  {
+    "platform": "reddit",
+    "field": "body",
+    "note": "r/devops",
+    "text": "Every team I've seen uses .env files somewhere, and two things keep happening: the files drift into a mess (stale keys, duplicates, values nobody can explain), and sooner or later a real credential gets committed.\n\nWhat I've seen work so far:\n- a committed .env.example as the source of truth for which keys exist\n- .env in .gitignore from day one, not after the first incident\n- a secret scanner in pre-commit and/or CI (gitleaks, trufflehog, detect-secrets all work)\n- when something does leak: rotate first, clean history second, since anything pushed should be treated as leaked\n\nI built tidyenv (open source, Go, MIT) to cover the .env side of this: it [concretely what cleanup means] and flags secrets that got committed by accident. [Where it fits: local check / pre-commit / CI, whichever is true.] Repo: [repo url]\n\nNot trying to replace gitleaks or a secrets manager. Genuinely curious what your setup looks like and where something like this would or wouldn't fit."
+  },
+  {
+    "platform": "reddit",
+    "field": "title",
+    "text": "tidyenv: a small CLI that tidies .env files and catches committed secrets (Go, MIT)",
+    "note": "r/commandline"
+  },
+  {
+    "platform": "reddit",
+    "field": "body",
+    "note": "r/commandline",
+    "text": "[demo GIF or link to it]\n\ntidyenv is a CLI I wrote in Go. Point it at a project and it [concretely what cleanup does] and flags secrets that were committed by accident.\n\nInstall: [install command]\nUsage: [the one command people should run first, e.g. tidyenv check .]\n\nRepo: [repo url]\n\nI spent a while on the output format ([only if true]) so it's readable in a terminal. Feedback on the UX (flags, output, exit codes) is very welcome."
+  },
+  {
+    "platform": "x",
+    "field": "post",
+    "text": "Most .env files I've opened are a mess: stale keys, duplicates, and the occasional real API key that got committed.\n\nI've been building a small open-source CLI to fix that. Shipping it next week."
+  },
+  {
+    "platform": "x",
+    "field": "post",
+    "text": "Sneak peek of tidyenv: point it at a repo, it tidies the .env and flags secrets that were committed by accident.\n\nWritten in Go, MIT licensed. Out Tuesday.\n\n[demo GIF]"
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "launch 1/5",
+    "text": "I just released tidyenv: a free, open-source CLI that cleans up .env files and catches secrets that got committed by accident.\n\nPoint it at a repo. Written in Go, MIT licensed.\n\n[demo GIF]"
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "launch 2/5",
+    "text": "Why: [your real story in 1-2 sentences, e.g. I found a live key in a repo's history that had been there for months].\n\n[Why not just gitleaks? Your honest one-liner, e.g. I wanted one small tool for the whole .env side of things.]"
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "launch 3/5",
+    "text": "What it does today:\n\n- [cleanup feature 1]\n- [cleanup feature 2]\n- flags secrets committed by accident ([what it scans])\n\n[screenshot of output]"
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "launch 4/5",
+    "text": "What it doesn't do: rotate keys. If tidyenv finds a secret that was already pushed, treat it as leaked and rotate it. Deleting it isn't enough."
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "launch 5/5",
+    "text": "Try it on one of your repos and tell me what it gets wrong. False positives and missed cases are the most useful feedback right now.\n\nInstall + docs: https://github.com/you/tidyenv"
+  },
+  {
+    "platform": "x",
+    "field": "post",
+    "note": "T+1 follow-up",
+    "text": "24 hours of tidyenv: [N] people opened issues, [N] PRs, and [most interesting bug someone found].\n\nThanks to everyone who ran it on a real repo. Fix for [issue] ships today."
+  },
+  {
+    "platform": "x",
+    "field": "post",
+    "note": "Jan retrospective (single post; expand to thread)",
+    "text": "Launched my first open-source tool 3 weeks ago with 400 followers and no list.\n\nWhat happened with tidyenv: [stars], [issues], [contributors], [what drove most of it: HN / Reddit / X].\n\nWhat I'd do differently 👇"
+  },
+  {
+    "platform": "directory",
+    "field": "one_liner",
+    "text": "Clean up .env files and catch committed secrets"
+  },
+  {
+    "platform": "directory",
+    "field": "description",
+    "text": "tidyenv is a free, open-source (MIT) command-line tool written in Go. It cleans up .env files ([concretely what cleanup means]) and flags secrets that were committed to a repository by accident ([what it scans]). Install with [install command]. Source and docs: [repo url]"
+  }
+]

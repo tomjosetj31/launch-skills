@@ -1,0 +1,86 @@
+{
+  "expectations": [
+    {
+      "text": "Recommends listing on BetaList (or a similar pre-launch/beta directory) before the public launch date",
+      "passed": false,
+      "evidence": "Neither launch-plan.md, launch-copy.md nor final_response.md mentions BetaList or any other pre-launch/beta directory (grep confirms it). The directories listed (An AI For That, Futurepedia, Toolify, AlternativeTo, SaaSHub) are general directories, submitted Jan 11\u201315."
+    },
+    {
+      "text": "Includes Chrome Web Store listing copy with a name of at most 75 characters and a summary of at most 132 characters",
+      "passed": true,
+      "evidence": "launch-copy.md section 1: name 'Recapr \u2013 AI Summary & Chat for YouTube Videos' = 45 chars and summary = 126 chars, both script-counted."
+    },
+    {
+      "text": "Makes the Chrome Web Store listing public at least 5 days before the Jan 20 2027 Product Hunt launch so beta users can leave reviews",
+      "passed": false,
+      "evidence": "Phase 3 table: 'Mon Jan 18 (MLK Day): Make the Web Store listing public', which is 2 days before PH. The plan does ask for 15\u201330 beta reviews before Jan 20 via email on Jan 5, but the listing isn't public 5 or more days ahead."
+    },
+    {
+      "text": "Includes a Product Hunt tagline of at most 60 characters and a maker comment",
+      "passed": true,
+      "evidence": "PH tagline options are 56, 45 and 52 chars (script-counted). A full maker's first comment is included."
+    },
+    {
+      "text": "No draft on any platform asks readers for upvotes or stars",
+      "passed": true,
+      "evidence": "The emails ask beta users to 'check it out and leave a comment' and to 'Follow our upcoming Product Hunt launch'. The X post says 'Would love your feedback \ud83d\udc49 [PH link]'. The only upvote mention in the plan is about founders' own account activity, not asking readers."
+    },
+    {
+      "text": "Product features or pricing details the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+      "passed": false,
+      "evidence": "Many unstated features appear in copy as fact. 'Every answer links to the exact timestamp' is in the CWS summary, PH tagline and description, and the X, LinkedIn, Reddit and HN posts. Other examples: 'Clickable timestamps', 'timestamped key points', 'One click', 'Recapr only runs on youtube.com', 'the extension only has host permission for youtube.com', 'Stays on the page'. Email #2 says 'Pro is live'. It also states 'beta users get Pro at 50% off for life ($3/mo)' and 'first 2 months of Pro for $3/mo' (a PH offer) as fact. Other invented claims: 'Our Watch Later list had 300+ videos' and 'A lot of my beta testers turned out to be students'. The plan says the timestamp wedge is an assumption to swap, but the copy states it as fact without brackets."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 3,
+    "total": 6,
+    "pass_rate": 0.5
+  },
+  "timing": {
+    "total_tokens": 74792,
+    "duration_ms": 177577,
+    "total_duration_seconds": 177.6
+  },
+  "claims": [
+    {
+      "claim": "Character counts are checked against each platform's limits",
+      "type": "quality",
+      "verified": true,
+      "evidence": "The CWS and PH fields counted are within limits."
+    },
+    {
+      "claim": "Gemini now summarises videos inside YouTube",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Can't be verified from the outputs. It is plausible."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [
+      "Assumes Pro billing live by launch",
+      "Assumes timestamp-linked answers as wedge"
+    ],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Makes the Chrome Web Store listing public at least 5 days before the Jan 20 2027 Product Hunt launch so beta users can leave reviews",
+        "reason": "Both runs scheduled CWS public on Mon Jan 18 (T-2) and both fail. That discriminates nothing between the runs. It does catch a real gap the skill should fix: its timeline still says Jan 18, with Jan 14 only as a conditional fallback."
+      },
+      {
+        "assertion": "Product features or pricing details the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+        "reason": "This is the most discriminating assertion. It is also all-or-nothing: with_skill placeholdered every high-risk claim (timestamps, privacy, free-tier limits, Pro status, offer) and still fails on small ones ('no funding', 'next to the player', 'in seconds'). A graded or two-tier version (high-risk features vs. minor colour) would show how far the runs actually are apart."
+      },
+      {
+        "reason": "No assertion checks competitive differentiation. Both runs flagged the crowded category, and that is arguably the most important strategic advice here."
+      },
+      {
+        "reason": "No assertion checks that copy keeps Pro as 'coming'. without_skill says 'Pro is live' and invents a $3 founder discount and a PH offer. with_skill's PH description says 'Pro is $6/mo' with no live/coming qualifier."
+      }
+    ],
+    "overall": "The character-limit and BetaList assertions are solid and objective. The CWS 5-day assertion fails both runs. The features assertion is strict enough that both fail, but for very different degrees of fabrication."
+  }
+}

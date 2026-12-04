@@ -1,0 +1,139 @@
+[
+  {
+    "platform": "github",
+    "field": "repo_description",
+    "text": "Go CLI that tidies .env files, keeps .env.example in sync, and finds secrets that were committed by accident."
+  },
+  {
+    "platform": "hackernews",
+    "field": "title",
+    "text": "Show HN: Tidyenv – A Go CLI that tidies .env files and finds committed secrets"
+  },
+  {
+    "platform": "hackernews",
+    "field": "title",
+    "note": "alternative",
+    "text": "Show HN: I built a CLI to find .env values that leaked into git history"
+  },
+  {
+    "platform": "hackernews",
+    "field": "first_comment",
+    "text": "Hi HN, I'm [name]. I built tidyenv after [the specific incident - e.g. finding a live Stripe key in a repo's history six months after someone committed .env \"just for a sec\"].\n\nIt's a single Go binary that does two related jobs:\n\n1. `tidyenv fix` cleans up .env files: removes duplicate keys (and tells you which value was winning), normalises quoting and whitespace, sorts keys, flags empty values, and regenerates .env.example with the values stripped so it stops drifting from the real file.\n\n2. `tidyenv scan` looks for secrets that were committed by accident - .env files that were tracked at some point, plus the actual values from your local .env showing up anywhere in the working tree or git history.\n\nHow it works: the scanner walks history with go-git, so there's no dependency on a git binary. Because it knows your real local values, it can search for those exact strings instead of relying only on regexes and entropy, which keeps false positives low for the .env case. It never prints full values (only a short prefix and the commit/file/line), and it makes no network calls.\n\nBoth commands have a `--check` mode that exits non-zero, so it works as a pre-commit hook or CI step.\n\nWhat it isn't: a general-purpose secret scanner. If you need org-wide scanning with hundreds of provider-specific rules, gitleaks and trufflehog are the right tools. tidyenv is deliberately narrow: the .env file itself, and the leaks that come from it. Also, if it finds something, rewriting history isn't enough - rotate the key. The output says so.\n\nKnown limitations: [e.g. no support yet for multi-line values / .env.* variants beyond .env.local and .env.production; Windows is lightly tested].\n\nIt's MIT-licensed. Install with `brew install [you]/tap/tidyenv` or `go install github.com/[you]/tidyenv@latest`.\n\nI'd appreciate feedback, particularly on the scan output format and any .env edge cases that break the parser."
+  },
+  {
+    "platform": "reddit",
+    "field": "title",
+    "note": "r/golang",
+    "text": "I wrote a small Go CLI that cleans up .env files and checks git history for leaked values - feedback on the code welcome"
+  },
+  {
+    "platform": "reddit",
+    "field": "body",
+    "note": "r/golang",
+    "text": "I kept running into the same two problems on projects: .env files full of duplicate keys and stale entries, and the occasional secret that ended up in git because someone committed .env for a minute and then removed it.\n\nSo I built tidyenv. It's a single binary with two commands:\n\n- `tidyenv fix` - dedupes keys, normalises quoting, sorts, and regenerates .env.example with values stripped\n- `tidyenv scan` - checks the working tree and git history for tracked .env files and for your actual local values showing up anywhere\n\nA few Go-specific things that might be interesting here:\n\n- History walking uses go-git, so there's no shell-out to git. [The tricky part was X - e.g. keeping memory flat on repos with a long history; I ended up streaming commits instead of loading the tree for each one.]\n- The .env parser is hand-written rather than using an existing library, because I needed to preserve comments and ordering for the rewrite. [Mention anything you learned.]\n- Releases are built with goreleaser; there's a Homebrew tap and `go install` works.\n\nRepo (MIT): https://github.com/[you]/tidyenv\n\nI'd really like feedback on the code structure and the parser - it's my first Go project of this size and I'm sure some of it isn't idiomatic. Issues and PRs are welcome; I've tagged a few good-first-issues.\n\n[If HN feedback led to a fix yesterday, add one line: \"Shipped v1.0.1 this morning based on feedback about X.\"]"
+  },
+  {
+    "platform": "reddit",
+    "field": "title",
+    "note": "r/devops",
+    "text": "How do you stop .env values leaking into git history? I built a pre-commit check and want to know what I'm missing"
+  },
+  {
+    "platform": "reddit",
+    "field": "body",
+    "note": "r/devops",
+    "text": "Most of the secret leaks I've had to clean up weren't clever - someone committed .env \"temporarily\", removed it in the next commit, and the key sat in history until someone noticed.\n\nThe general scanners (gitleaks, trufflehog) are great, but on small teams I found nobody set them up, and their regex rules miss custom internal tokens. So I built something narrower: tidyenv, an open-source Go CLI that\n\n- reads your local .env and checks whether any of those exact values appear anywhere in the repo or its history\n- flags any .env file that was ever tracked\n- keeps .env.example in sync (keys only) so people stop committing the real file to \"show what's needed\"\n- has `--check` mode that exits non-zero, so it drops into pre-commit or a CI step\n\nPre-commit example:\n\n```\n- repo: https://github.com/[you]/tidyenv\n  rev: v1.0.0\n  hooks:\n    - id: tidyenv-scan\n```\n\nIt makes no network calls and only prints a short prefix of any matched value.\n\nRepo (MIT): https://github.com/[you]/tidyenv\n\nGenuine question for this sub: what does your team actually do here? Pre-commit hooks, CI scanning, a secrets manager so .env barely exists? I'd like to know whether this is useful in real pipelines or only on laptops, and what would stop you adopting it."
+  },
+  {
+    "platform": "reddit",
+    "field": "title",
+    "note": "r/commandline",
+    "text": "tidyenv: a single-binary CLI to tidy .env files and find secrets you committed by accident"
+  },
+  {
+    "platform": "reddit",
+    "field": "body",
+    "note": "r/commandline",
+    "text": "Small tool I've been working on. [GIF of `tidyenv fix` then `tidyenv scan` here]\n\n```\n$ tidyenv fix\n  removed 3 duplicate keys (DATABASE_URL, STRIPE_KEY, DEBUG)\n  sorted 41 keys, normalised quoting on 6\n  updated .env.example (+2 keys, -1 key)\n\n$ tidyenv scan\n  .env was tracked in 2 commits (a1b2c3d, 9f8e7d6)\n  STRIPE_KEY value (sk_live_4f...) found in config/old.yml @ 9f8e7d6\n  -> rotate this key; removing it from history is not enough\n```\n\n[Replace the sample above with real output from your binary.]\n\n- One static binary, no runtime deps, no network calls\n- `--check` exits non-zero for scripts, hooks and CI\n- `--json` output if you want to pipe it somewhere\n- Install: `brew install [you]/tap/tidyenv` or `go install github.com/[you]/tidyenv@latest`\n\nMIT, written in Go: https://github.com/[you]/tidyenv\n\nFeedback on the flag names and output format is the thing I'd most like - I went back and forth on whether `fix` should rewrite in place by default."
+  },
+  {
+    "platform": "x",
+    "field": "post",
+    "note": "Teaser, Tue Dec 8, attach GIF",
+    "text": "Found a live API key in a repo's git history last month. Someone had committed .env \"for a sec\" a year ago.\n\nSo I built a tiny Go CLI that cleans up .env files and checks your history for exactly that.\n\nOpen-sourcing it properly next Tuesday. Here's a preview:"
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "Launch thread 1/6, attach GIF/video",
+    "text": "Committing .env \"just for a second\" means the secret is in git history forever.\n\nI built tidyenv: one Go binary that\n- tidies your .env (dupes, quoting, sorting)\n- keeps .env.example in sync\n- finds your real .env values anywhere in git history\n\nOpen source, MIT. Demo:"
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "2/6",
+    "text": "Why: [your incident in one or two lines - e.g. I found a production key in an old commit on a client project. It had been \"deleted\" the next day. Nobody had rotated it.]"
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "3/6, screenshot of fix output",
+    "text": "tidyenv fix\n\nRemoves duplicate keys (and tells you which value was actually winning), normalises quoting, sorts keys, flags empty values, and rewrites .env.example with the values stripped.\n\nNo more \"works on my machine because my .env has a key yours doesn't\"."
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "4/6, screenshot of scan output",
+    "text": "tidyenv scan\n\nBecause it reads your local .env, it searches git history for your actual values, not just regex patterns. Custom internal tokens get caught too.\n\nIt prints only a short prefix of anything it finds, makes zero network calls, and tells you to rotate."
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "5/6",
+    "text": "Both commands have --check, which exits non-zero, so you can drop it into a pre-commit hook or a CI step and never think about it again.\n\nInstall:\nbrew install [you]/tap/tidyenv\nor\ngo install github.com/[you]/tidyenv@latest"
+  },
+  {
+    "platform": "x",
+    "field": "thread_post",
+    "note": "6/6",
+    "text": "Repo: https://github.com/[you]/tidyenv\n\nIt's v1, so I want to hear what breaks: weird .env syntax, false positives, missing flags. Issues and PRs very welcome, and there are a few good-first-issues tagged if you want to contribute."
+  },
+  {
+    "platform": "x",
+    "field": "post",
+    "note": "Standalone short post for later in the week, link in reply",
+    "text": "Quick check worth running on any repo you've worked on:\n\nDid a .env file ever get committed, even for one commit?\n\ntidyenv scan tells you in a few seconds, and which values leaked. Free, open source, single binary. Link below."
+  },
+  {
+    "platform": "x",
+    "field": "post",
+    "note": "Retro, Tue Dec 22 - fill real numbers",
+    "text": "tidyenv, one week after launch:\n\n- [N] GitHub stars (from ~0)\n- [N] release downloads\n- [N] issues opened, [N] PRs merged from people I've never met\n- biggest lesson: [one honest lesson]\n\nThanks to everyone who tried it and told me what broke."
+  },
+  {
+    "platform": "peerlist",
+    "field": "tagline",
+    "text": "Clean up .env files and catch committed secrets"
+  },
+  {
+    "platform": "peerlist",
+    "field": "description",
+    "text": "tidyenv is an open-source Go CLI for the two .env problems every team has.\n\n`tidyenv fix` removes duplicate keys, normalises quoting, sorts, and keeps .env.example in sync with the values stripped.\n\n`tidyenv scan` checks your working tree and git history for .env files that were ever committed, and for your actual local values showing up anywhere - so it catches custom tokens that regex-based scanners miss.\n\nSingle static binary, no network calls, `--check` mode for pre-commit and CI. MIT licensed.\n\nStack: Go, go-git, goreleaser."
+  },
+  {
+    "platform": "directory",
+    "field": "one_liner",
+    "text": "Clean up .env files and catch committed secrets"
+  },
+  {
+    "platform": "directory",
+    "field": "description",
+    "text": "tidyenv is a free, MIT-licensed Go CLI. `tidyenv fix` dedupes, sorts and normalises .env files and keeps .env.example in sync. `tidyenv scan` finds .env files that were ever committed and searches git history for your actual secret values. Single binary, no network calls, pre-commit and CI friendly via `--check`."
+  },
+  {
+    "platform": "peerlist",
+    "field": "post",
+    "note": "feed post Mon 14 Dec - no limit defined, checked for phrases only",
+    "text": "Launched tidyenv on Launchpad this week.\n\nIt's a Go CLI that cleans up .env files and checks your git history for secrets you committed by accident.\n\nBuilt with Go + go-git; ships as a single binary via goreleaser. The interesting bit: it searches history for your actual local values, not just regex patterns.\n\nWould love your feedback: https://github.com/[you]/tidyenv"
+  }
+]

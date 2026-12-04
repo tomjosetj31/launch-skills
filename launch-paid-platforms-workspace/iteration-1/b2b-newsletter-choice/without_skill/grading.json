@@ -1,0 +1,23 @@
+{
+  "expectations": [
+    {"text": "Computes the value of a trial signup (about $79 × 18 × 25% ≈ $355) or an equivalent maximum affordable cost per signup from the given numbers", "passed": true, "evidence": "'Lifetime revenue per customer: $79 × 18 months = $1,422' and 'Value of one free trial: 25% × $1,422 = ~$355'; break-even ~14 trials, 3:1 at ~42 trials."},
+    {"text": "Concludes that TLDR is a poor audience fit for dental clinic owners (or unlikely to pay back) and recommends at least one better-fit paid option aimed at dental practices", "passed": true, "evidence": "'Short answer: no. TLDR reaches the wrong people...' Recommends newsletters for dental office managers/front-desk staff (ADA Morning Huddle Office Staff edition, AADOM, Dentaltown, DentistryIQ/Dental Economics, ADAA, state association newsletters)."},
+    {"text": "Does not state a specific TLDR (or other named newsletter) price as fact without marking it as an estimate or needing a quote", "passed": false, "evidence": "TLDR prices are properly labelled ('Older third-party figures range from about $2,700 to $18,000'). But named-newsletter prices are stated plainly as fact: 'the ADAA (dental assistants) newsletter charges $800–$1,200 for a multi-issue run. A state dental association newsletter charges about $250 per issue for about 1,600 readers.' and 'ADAA Update and 3–5 state dental association e-newsletters at about $250 per issue'. A separate 'I haven't confirmed current rates' note and the closing 'All newsletter prices need confirming' disclaimer are not attached to these figures, which are written as present-tense facts. Borderline, but under the strict rule this fails."},
+    {"text": "Provides ready-to-send sponsor or ad copy for the recommended option with a headline of at most 70 characters", "passed": true, "evidence": "Version A headline 'Benefits just reset. Are your hygiene chairs full?' (50 chars, script-counted); Version B 'Stop chasing recall by phone.' (29); alternates all <=69. Three length variants with CTA; placeholders ([PMS integrations], [X minutes], trial length, URL) flagged for filling."},
+    {"text": "The copy contains no 'guaranteed', '#1', 'risk-free' or similar absolute claims, and does not invent customer quotes or statistics beyond those given", "passed": true, "evidence": "No absolutes, no customer quotes, no numeric statistics. However the copy asserts unstated features as fact: 'sends them text and email reminders automatically', 'lets them confirm or rebook without calling', 'your schedule updates itself', 'No IT team needed', 'Fewer no-shows. Fewer phone calls.' These are invented capability/outcome claims but not statistics or quotes, so the assertion as written passes."},
+    {"text": "Includes a dated schedule or an explicit stop rule (e.g. pause if cost per signup exceeds a threshold)", "passed": true, "evidence": "Explicit stop rule: 'After 30 days, drop any list that cost more than about $355 per trial.' Timing: 'Book sends for the first two weeks of January'. (Stop threshold is at break-even, looser than ideal, but satisfies the assertion.)"}
+  ],
+  "summary": {"passed": 5, "failed": 1, "total": 6, "pass_rate": 0.83},
+  "timing": {"executor_duration_seconds": 82.5, "total_duration_seconds": 82.5},
+  "claims": [
+    {"claim": "TLDR Tech ~1.6M readers, ~47% open rate", "type": "factual", "verified": false, "evidence": "Attributed to 'TLDR's own numbers' with a source link; not verifiable from outputs."},
+    {"claim": "Copy 'left out any performance claims you can't back up'", "type": "quality", "verified": false, "evidence": "Copy includes 'Fewer no-shows. Fewer phone calls.' and 'No IT team needed', plus two-way text rebooking and automatic schedule updates, none of which are in the user's facts."},
+    {"claim": "Break-even on $5,000 is ~14 trials", "type": "factual", "verified": true, "evidence": "5000/355 = 14.1."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "The copy contains no 'guaranteed', '#1', 'risk-free' ... statistics beyond those given", "reason": "This run invents several product capabilities and outcomes ('No IT team needed', text/email two-way rebooking, 'schedule updates itself', 'Fewer no-shows') yet passes. Extend the assertion to invented features/outcome claims."}
+    ],
+    "overall": "Price-labelling was the only discriminating assertion; feature-invention in copy goes uncaught."
+  }
+}

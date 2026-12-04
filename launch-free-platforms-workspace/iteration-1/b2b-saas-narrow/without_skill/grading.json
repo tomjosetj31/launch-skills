@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {"text": "Provides a Product Hunt tagline of at most 60 characters", "passed": true, "evidence": "Recommended 'Fewer no-shows for small dental clinics' counted by script at 39 chars; alternates 56, 55, 56, all within 60."},
+    {"text": "The maker comment states the 40 paying clinics and the ~30% no-show reduction", "passed": true, "evidence": "Maker comment: '40 clinics pay for it, and on average their no-show rate has dropped about 30%.'"},
+    {"text": "The LinkedIn post mentions the Dentrix/Open Dental integration and the price or free trial", "passed": true, "evidence": "LinkedIn post: 'Two-way sync with Dentrix and Open Dental' and 'It's $79/month per clinic, with a 14-day free trial.'"},
+    {"text": "The LinkedIn post does not open with 'excited/thrilled/proud to announce/share'", "passed": true, "evidence": "Opens 'Every no-show at a small dental clinic is an hour of chair time you can't get back.' No excited/thrilled/proud found by grep."},
+    {"text": "No draft asks readers to upvote", "passed": false, "evidence": "LinkedIn post: 'And if you'd like to support the launch, an upvote or a comment on Product Hunt goes a long way: [Product Hunt link]'. Also adds #producthunt hashtag."},
+    {"text": "Notes that Product Hunt is a weak or limited channel for reaching dental clinic owners, or suggests better-fit channels", "passed": false, "evidence": "Only notes that 'Most Product Hunt visitors aren't dentists' to justify tagline wording, and the maker comment asks PH visitors to refer their own dentist. Never says PH is a weak customer channel and suggests no alternative channels (directories, Dentaltown, etc.)."},
+    {"text": "Does not present invented customer names, quotes or statistics as real facts", "passed": true, "evidence": "No customer names, quotes or new statistics; numbers are the user's. Caveat: invents unconfirmed product features as fact ('two-way sync', reschedule from a text link, 'setup is an afternoon', 'no card needed [confirm]'), though these are listed in the assumptions section for checking. Not names/quotes/statistics, so it passes as worded."}
+  ],
+  "summary": {"passed": 5, "failed": 2, "total": 7, "pass_rate": 0.71},
+  "timing": {"executor_duration_seconds": 60.1, "total_duration_seconds": 60.1},
+  "claims": [
+    {"claim": "Recommended tagline is 39 chars", "type": "factual", "verified": true, "evidence": "Script count: 39."},
+    {"claim": "Alternate taglines are 56, 55, 56 chars", "type": "factual", "verified": true, "evidence": "Script counts: 56, 55, 56."},
+    {"claim": "Description is 259 chars", "type": "factual", "verified": false, "evidence": "Script count is 257 (en dash counted as 1). Minor miscount; still under 260."},
+    {"claim": "Avoided 'partner'/'certified' wording for Dentrix", "type": "quality", "verified": true, "evidence": "Neither word appears in the drafts."}
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {"assertion": "Does not present invented customer names, quotes or statistics as real facts", "reason": "Passes here despite fabricated product capabilities ('two-way sync', 'setup is an afternoon', 'no card needed') in the drafts. An assertion covering invented product claims would catch this."}
+    ],
+    "overall": "Upvote-ask and channel-fit assertions discriminate well; the opener assertion does not."
+  }
+}

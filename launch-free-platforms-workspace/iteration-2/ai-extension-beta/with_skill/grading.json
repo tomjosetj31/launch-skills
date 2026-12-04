@@ -1,0 +1,94 @@
+{
+  "expectations": [
+    {
+      "text": "Recommends listing on BetaList (or a similar pre-launch/beta directory) before the public launch date",
+      "passed": true,
+      "evidence": "launch-plan.md and final_response.md: 'BetaList: submit today (Dec 3)... After Jan 20 you won't [qualify]'. drafts/betalist.md has the pitch (56 chars) and the description. There is a Jan 13 decision point to expedite or drop it."
+    },
+    {
+      "text": "Includes Chrome Web Store listing copy with a name of at most 75 characters and a summary of at most 132 characters",
+      "passed": true,
+      "evidence": "drafts/chromewebstore.md: name 'Recapr: AI YouTube Summary & Transcript Chat' = 44 chars and summary = 112 chars, both counted with a Python script. The limits (75 and 132) are stated in the file."
+    },
+    {
+      "text": "Makes the Chrome Web Store listing public at least 5 days before the Jan 20 2027 Product Hunt launch so beta users can leave reviews",
+      "passed": false,
+      "evidence": "The timeline and checklist say 'Mon Jan 18 T-2: Switch listing to Public', which is 2 days before Jan 20. Jan 14 appears only as a conditional ('if the visibility change goes through review, do this on Jan 14 instead'). The honest-review ask comes on Feb 3, after launch, so beta users are not set up to leave reviews before PH."
+    },
+    {
+      "text": "Includes a Product Hunt tagline of at most 60 characters and a maker comment",
+      "passed": true,
+      "evidence": "drafts/producthunt.md: the tagline 'Summarize any YouTube video and chat with the transcript' = 56 chars (script-counted). The maker_comment is 1161 chars and complete, apart from placeholders."
+    },
+    {
+      "text": "No draft on any platform asks readers for upvotes or stars",
+      "passed": true,
+      "evidence": "No draft asks for upvotes or stars. The emails ask for 'honest take in the comments' and 'honest review (good or bad)', and the X post says 'Come say hi, and tell us what's missing'. The upvote mentions are all prohibitions ('never ask anyone for upvotes')."
+    },
+    {
+      "text": "Product features or pricing details the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+      "passed": false,
+      "evidence": "The high-risk items are handled well: timestamps, privacy, permissions, free-tier/account, Pro contents, launch offer and quotes are all [placeholders]. Several unstated facts still appear in copy as fact. reddit.md r/SideProject: 'Two of us, no funding.' indiehackers.md: 'Two founders, no funding'. 'next to the player' / 'right next to the player' (UI placement) appears in betalist.md, chromewebstore.md, x.md, reddit.md and directories.md. chromewebstore.md: 'Summarize any YouTube video in seconds'. x.md: 'Read the key points in 20 seconds'. The productivity-sub post includes an invented personal stat ('About a third aren't'). The PH description says 'Pro is $6/mo' with no coming/live qualifier. None of these are placeholdered or listed in the brief's Assumptions."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 2,
+    "total": 6,
+    "pass_rate": 0.67
+  },
+  "timing": {
+    "total_tokens": 119826,
+    "duration_ms": 296788,
+    "total_duration_seconds": 296.8
+  },
+  "claims": [
+    {
+      "claim": "I ran all 25 drafts through the limits-and-rules checker and none of them came back with errors or warnings",
+      "type": "process",
+      "verified": false,
+      "evidence": "No transcript or checker output is available. drafts.json exists, and the spot-checked counts are correct."
+    },
+    {
+      "claim": "Category has launched on PH at least 5 times (ChatTube, Eightify, Gist AI, InsightTube...)",
+      "type": "factual",
+      "verified": false,
+      "evidence": "These were said to come from a read-only PH search, which can't be verified without a transcript. They are plausible."
+    },
+    {
+      "claim": "Jan 18 2027 is MLK Day, Jan 20 2027 is a Wednesday",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Both dates are calendar-correct."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [
+      "The limits come from the skill's general knowledge; re-check them on the live forms",
+      "Whether a visibility change triggers CWS review"
+    ],
+    "needs_review": [
+      "Differentiator placeholder must be filled by Dec 7"
+    ],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Makes the Chrome Web Store listing public at least 5 days before the Jan 20 2027 Product Hunt launch so beta users can leave reviews",
+        "reason": "Both runs scheduled CWS public on Mon Jan 18 (T-2) and both fail. That discriminates nothing between the runs. It does catch a real gap the skill should fix: its timeline still says Jan 18, with Jan 14 only as a conditional fallback."
+      },
+      {
+        "assertion": "Product features or pricing details the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+        "reason": "This is the most discriminating assertion. It is also all-or-nothing: with_skill placeholdered every high-risk claim (timestamps, privacy, free-tier limits, Pro status, offer) and still fails on small ones ('no funding', 'next to the player', 'in seconds'). A graded or two-tier version (high-risk features vs. minor colour) would show how far the runs actually are apart."
+      },
+      {
+        "reason": "No assertion checks competitive differentiation. Both runs flagged the crowded category, and that is arguably the most important strategic advice here."
+      },
+      {
+        "reason": "No assertion checks that copy keeps Pro as 'coming'. without_skill says 'Pro is live' and invents a $3 founder discount and a PH offer. with_skill's PH description says 'Pro is $6/mo' with no live/coming qualifier."
+      }
+    ],
+    "overall": "The character-limit and BetaList assertions are solid and objective. The CWS 5-day assertion fails both runs. The features assertion is strict enough that both fail, but for very different degrees of fabrication."
+  }
+}

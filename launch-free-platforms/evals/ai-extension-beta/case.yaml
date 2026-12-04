@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ai-extension-beta
+expected_outcome: |
+  A sequenced plan that uses the pre-launch window (BetaList before public launch, Chrome Web Store listing ready early), then Product Hunt and AI/extension channels, with drafts for each chosen platform, Chrome Web Store listing fields within limits, and no vote solicitation.

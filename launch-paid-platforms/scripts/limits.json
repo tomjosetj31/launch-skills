@@ -1,0 +1,72 @@
+{
+  "_comment": "Paid creative format limits. 'max' = hard limit (ERROR), 'soft' = recommended (WARNING). Each newsletter/directory sends its own spec — theirs win. Update last_verified when you check a value.",
+  "last_verified": "2026-12 (general knowledge, unverified against live specs)",
+  "limits": {
+    "newsletter": {
+      "headline": {"soft": 60},
+      "body": {"soft": 700},
+      "cta": {"soft": 30}
+    },
+    "reddit_ad": {
+      "headline": {"max": 300, "soft": 100}
+    },
+    "x_ad": {
+      "post": {"max": 280, "url_len": 23}
+    },
+    "linkedin_ad": {
+      "intro_text": {"max": 600, "soft": 150},
+      "headline": {"max": 200, "soft": 70}
+    },
+    "dev_text_ad": {
+      "text": {"soft": 100}
+    },
+    "directory": {
+      "one_liner": {"soft": 60},
+      "description": {"soft": 1000}
+    },
+    "producthunt_ad": {
+      "headline": {},
+      "body": {}
+    },
+    "deal_page": {
+      "headline": {"soft": 80},
+      "tldr": {}
+    },
+    "crowdfunding": {
+      "title": {"soft": 60},
+      "subtitle": {"soft": 135}
+    }
+  },
+  "phrase_rules": [
+    {
+      "platforms": ["*"],
+      "pattern": "\\b(guaranteed?|risk[- ]free|100% (free|secure|accurate))\\b",
+      "severity": "ERROR",
+      "message": "Absolute claim — ad platforms reject these and they invite complaints. Make a specific, provable claim instead."
+    },
+    {
+      "platforms": ["*"],
+      "pattern": "(#1\\b|\\bnumber one\\b|\\bthe best\\b|\\bworld'?s (best|first)\\b|\\bbest[- ]in[- ]class\\b)",
+      "severity": "WARNING",
+      "message": "Unsubstantiated superlative — ad platforms may reject it without proof. Use a concrete result."
+    },
+    {
+      "platforms": ["*"],
+      "pattern": "\\b(up-?vote|vote for us|leave (us )?a (5[- ]star )?review|give us a star)\\b",
+      "severity": "ERROR",
+      "message": "Asks for votes/reviews/stars in paid creative — violates platform rules (see red-flags.md)."
+    },
+    {
+      "platforms": ["*"],
+      "pattern": "\\b(limited time|act now|only \\d+ left|last chance)\\b",
+      "severity": "WARNING",
+      "message": "Urgency claim — fine only if true and dated (e.g. 'until Jan 27'). Otherwise remove."
+    },
+    {
+      "platforms": ["*"],
+      "pattern": "\\[(?!get quote)[^\\]]+\\]",
+      "severity": "WARNING",
+      "message": "Unfilled [placeholder] — fill before sending."
+    }
+  ]
+}

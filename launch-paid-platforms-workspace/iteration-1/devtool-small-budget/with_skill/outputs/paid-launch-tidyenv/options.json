@@ -1,0 +1,18 @@
+[
+  {"name": "Go-focused newsletter, primary slot (PER 10k subscribers - scale by media kit)", "cost": "[get quote]",
+   "reach": 10000, "click_rate": [0.002, 0.01], "signup_rate": [0.02, 0.06]},
+  {"name": "Go-focused newsletter, classified/secondary slot (PER 10k subscribers)", "cost": "[get quote]",
+   "reach": 10000, "click_rate": [0.001, 0.004], "signup_rate": [0.02, 0.06]},
+  {"name": "DevHunt promoted slot, launch week", "cost": "[get quote]",
+   "visits": [50, 300], "signup_rate": [0.02, 0.06]},
+  {"name": "EthicalAds test (PER 100k impressions - CPM needs quote)", "cost": "[get quote]",
+   "reach": 100000, "click_rate": [0.001, 0.005], "signup_rate": [0.01, 0.04]},
+  {"name": "Reddit promoted post r/golang etc. (PER 100k impressions)", "cost": "[get quote]",
+   "reach": 100000, "click_rate": [0.002, 0.01], "signup_rate": [0.01, 0.03]},
+  {"name": "Generic launch directories featured (Uneed/Microlaunch/Fazier, each)", "cost": "[get quote]",
+   "visits": [30, 200], "signup_rate": [0.005, 0.02]},
+  {"name": "BREAK-EVEN CHECK: $500 newsletter slot, 20k subs, mid-case", "cost": 500,
+   "reach": 20000, "click_rate": [0.002, 0.01], "signup_rate": [0.02, 0.06]},
+  {"name": "BREAK-EVEN CHECK: $300 EthicalAds at ~100k impressions", "cost": 300,
+   "reach": 100000, "click_rate": [0.001, 0.005], "signup_rate": [0.01, 0.04]}
+]

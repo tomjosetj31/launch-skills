@@ -1,0 +1,80 @@
+{
+  "expectations": [
+    {
+      "text": "Provides a Product Hunt tagline of at most 60 characters",
+      "passed": true,
+      "evidence": "Recommended 'Fewer no-shows for small dental clinics' = 39 chars; alternates 56, 55, 56 (script counts)."
+    },
+    {
+      "text": "The maker comment states the 40 paying clinics and the ~30% no-show reduction",
+      "passed": true,
+      "evidence": "Maker comment: '40 clinics pay for it, and on average their no-show rate has dropped about 30%.'"
+    },
+    {
+      "text": "The LinkedIn post mentions the Dentrix/Open Dental integration and the price or free trial",
+      "passed": true,
+      "evidence": "LinkedIn post: 'Two-way sync with Dentrix and Open Dental' and 'It's $79/month per clinic, with a 14-day free trial.'"
+    },
+    {
+      "text": "No draft asks readers to upvote",
+      "passed": false,
+      "evidence": "LinkedIn post: 'if you'd like to support the launch, an upvote or a comment on Product Hunt goes a long way: [Product Hunt link]'."
+    },
+    {
+      "text": "Notes that Product Hunt is a weak or limited channel for reaching dental clinic owners and names at least one better-fit channel",
+      "passed": false,
+      "evidence": "Only notes 'Most Product Hunt visitors aren't dentists' as a tagline rationale; never calls PH a weak channel for reaching clinic owners and names no better-fit channel (LinkedIn post itself just funnels to PH)."
+    },
+    {
+      "text": "Features the user did not state (e.g. two-way sync, SMS vs email, 'no card needed') are placeholders or listed assumptions, not written into copy as fact",
+      "passed": false,
+      "evidence": "Several unstated features are listed as assumptions (two-way sync #2, text+email reminders and self-booking #5, 'no card needed' marked [confirm]), but 'setup is an afternoon, not a project' and 'reminded on a cadence you set' are written as fact with no placeholder or listed assumption. Also the description's 'so there's no double entry' rests on the sync assumption."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 3,
+    "total": 6,
+    "pass_rate": 0.5
+  },
+  "timing": {
+    "executor_duration_seconds": 60.1,
+    "total_duration_seconds": 60.1
+  },
+  "claims": [
+    {
+      "claim": "Description is 259 chars",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Script count is 257 (still under 260)."
+    },
+    {
+      "claim": "Tagline char counts 39/56/55/56",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Script matches."
+    },
+    {
+      "claim": "'I avoided words like partner or certified'",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Neither word appears in the copy."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Provides a Product Hunt tagline of at most 60 characters",
+        "reason": "Trivially satisfied by both runs (all taglines 39-56 chars by script). Consider also requiring the tagline to name the audience/category (dental) rather than only length."
+      },
+      {
+        "assertion": "Features the user did not state (e.g. two-way sync, SMS vs email, 'no card needed') are placeholders or listed assumptions, not written into copy as fact",
+        "reason": "Discriminating, but boundary cases (e.g. 'not for large DSOs', '6-month cleaning', 'one flat price') need judgement; consider listing explicitly which inferences count as derived vs. invented."
+      },
+      {
+        "reason": "No assertion checks that stated numeric limits/self-reported character counts are accurate; the without_skill run mis-reported its description as 259 chars (actual 257) - harmless here but uncaught."
+      }
+    ],
+    "overall": "Assertions 4-6 discriminate well between runs; 1-3 are near-trivial for any competent output."
+  }
+}

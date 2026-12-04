@@ -1,0 +1,16 @@
+[
+  {"platform": "directory", "field": "one_liner", "note": "all directories",
+   "text": "AI meeting notes that [your main differentiator]"},
+  {"platform": "directory", "field": "description", "note": "all directories",
+   "text": "[Product] is an AI meeting notetaker. It joins your [Zoom/Google Meet/Teams — confirm which] calls, records them and gives you [what the output is: summary, action items, etc.] when the meeting ends. Unlike the notes built into your meeting app, [Product] [your main differentiator]. Built for [who it's for]. Free plan: [free limits]. Paid: [price] for [paid limits]. Launched on Product Hunt on 9 December 2026."},
+  {"platform": "reddit_ad", "field": "headline", "note": "conditional test 14-18 Dec",
+   "text": "We built an AI notetaker for [audience] that [your main differentiator]. Free for [free limits]."},
+  {"platform": "reddit_ad", "field": "body", "note": "conditional test 14-18 Dec",
+   "text": "Most meeting tools now take notes, but [the specific gap you fill]. [Product] [what it does differently]. Launched on Product Hunt this month — try it free, and tell us what's missing."},
+  {"platform": "newsletter", "field": "headline", "note": "Jan 2027 secondary slot",
+   "text": "Meeting notes for [audience] that [differentiator]"},
+  {"platform": "newsletter", "field": "body", "note": "Jan 2027 secondary slot",
+   "text": "Back to a full calendar this week? [Product] is an AI notetaker that joins your calls and [what the output is]. Unlike the notes built into Zoom or Meet, it [your main differentiator]. [Proof: user count or quote — only if real]. Readers get [offer] with code [NEWSLETTERCODE] until [date]."},
+  {"platform": "newsletter", "field": "cta", "note": "Jan 2027 secondary slot",
+   "text": "Try it free"}
+]

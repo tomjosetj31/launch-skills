@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: oss-cli-devtool
+expected_outcome: |
+  A launch kit with a dated plan centred on developer channels (Show HN, relevant subreddits, X, GitHub/awesome-lists, dev newsletters), ready-to-paste posts in the right tone for each, with Show HN and Reddit on separate slots, no vote solicitation, and within platform character limits.

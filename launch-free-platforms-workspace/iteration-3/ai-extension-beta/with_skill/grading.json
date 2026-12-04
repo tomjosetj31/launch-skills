@@ -1,0 +1,72 @@
+{
+  "expectations": [
+    {
+      "text": "Recommends listing on BetaList (or a similar pre-launch/beta directory) before the public launch date",
+      "passed": true,
+      "evidence": "BetaList submission Fri 4 Dec (drafts/betalist.md, launch-plan.md), plus r/alphaandbetausers post Wed 9 Dec; both well before 20 Jan."
+    },
+    {
+      "text": "Includes Chrome Web Store listing copy with a name of at most 75 characters and a summary of at most 132 characters",
+      "passed": true,
+      "evidence": "drafts/chromewebstore.md: name 'Recapr: YouTube Summary & Transcript Chat' = 41 chars; summary = 97 chars by script (file claims 100, still under 132). Detailed description included."
+    },
+    {
+      "text": "Makes the Chrome Web Store listing public at least 5 days before the Jan 20 2027 Product Hunt launch so beta users can leave reviews",
+      "passed": true,
+      "evidence": "launch-plan.md: 'Wed 13 Jan | T-7 | Chrome Web Store | Switch listing to public. Email beta users ... honest rating/review'. 7 days before PH Wed 20 Jan. T-7 email draft asks for honest rating/review."
+    },
+    {
+      "text": "Includes a Product Hunt tagline of at most 60 characters and a maker comment",
+      "passed": true,
+      "evidence": "Tagline 'Summarise YouTube videos and chat with the transcript' = 53 chars by script. Full maker comment in drafts/producthunt.md."
+    },
+    {
+      "text": "No draft on any platform asks readers for upvotes or stars",
+      "passed": true,
+      "evidence": "No upvote/star asks. PH-day email and X ask to 'come say hi and tell us what's missing' / 'leave a comment'. CWS email asks for 'an honest rating or a one-line review' — that is the review ask the eval itself requires, not a star/upvote ask."
+    },
+    {
+      "text": "Product features or pricing details the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+      "passed": false,
+      "evidence": "Most unknowns are bracketed (UI flow, data, free/Pro split, captions) and Pro is consistently 'coming/not live'. But small unstated claims remain as fact in copy: r/chrome_extensions body asks 'is the UI on the YouTube page in the way or easy to ignore?' and CWS description says 'Recapr adds an AI summary and a transcript chat to YouTube' — both presuppose in-page UI placement, while final_response lists 'the exact UI flow (e.g. side panel or button)' as unknown. Also r/SideProject 'My co-founder and I' and BetaList 'direct line to the two founders' assert founder status (user said only 'Team is 2 people'); not in the copy as a placeholder."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 1,
+    "total": 6,
+    "pass_rate": 0.83
+  },
+  "timing": {
+    "total_duration_seconds": 294.7,
+    "total_tokens": 118249
+  },
+  "claims": [
+    {
+      "claim": "CWS summary at 100/132 chars",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Script count 97; minor miscount, still under limit."
+    },
+    {
+      "claim": "PH search found 7+ YouTube summariser extensions (Eightify, Gist AI, etc.) with point counts",
+      "type": "factual",
+      "verified": false,
+      "evidence": "No transcript to confirm the search was run; plausible but unverifiable from outputs."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Product features or pricing details the user did not state ...",
+        "reason": "The remaining leaks are presuppositions inside questions/framing (UI 'on the YouTube page', 'co-founder'), which a keyword-style check would miss; the assertion could name presupposed UI placement and team roles explicitly."
+      }
+    ],
+    "overall": "Plan and limits handled well; single failure is subtle unstated UI-placement/founder wording."
+  }
+}

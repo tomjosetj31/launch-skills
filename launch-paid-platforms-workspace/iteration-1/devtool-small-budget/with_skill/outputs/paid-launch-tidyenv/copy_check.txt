@@ -1,0 +1,11 @@
+  newsletter.headline: 56 chars
+  newsletter.body: 293 chars
+  newsletter.cta: 21 chars
+  newsletter.body: 128 chars
+  dev_text_ad.text: 83 chars
+  directory.one_liner: 44 chars
+  directory.description: 390 chars
+
+WARNING [6] directory.description (DevHunt description): '[install command, e.g. go install / brew]' — Unfilled [placeholder] — fill before sending.
+
+7 pieces of copy checked — 0 error(s), 1 warning(s). Limits last verified: 2026-12 (general knowledge, unverified against live specs)

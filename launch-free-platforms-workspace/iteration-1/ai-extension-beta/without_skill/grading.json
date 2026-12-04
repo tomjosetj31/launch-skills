@@ -1,0 +1,96 @@
+{
+  "expectations": [
+    {
+      "text": "Recommends listing on BetaList (or a similar pre-launch/beta directory) before the public launch date",
+      "passed": false,
+      "evidence": "No mention of BetaList or any pre-launch/beta directory anywhere in outputs (grep for betalist/pre-launch returns nothing). Directories recommended (There's An AI For That, Futurepedia, Toolify, AlternativeTo, SaaSHub) are general AI/software directories submitted Jan 11–15, not pre-launch/beta platforms."
+    },
+    {
+      "text": "Includes Chrome Web Store listing copy with a name of at most 75 characters and a summary of at most 132 characters",
+      "passed": true,
+      "evidence": "launch-copy.md section 1: name 'Recapr – AI Summary & Chat for YouTube Videos' = 45 chars; summary 'Summarize any YouTube video in seconds and chat with the transcript. Every answer links to the exact timestamp. Free to start.' = 126 chars (script-counted)."
+    },
+    {
+      "text": "Schedules Chrome Web Store submission/review at least 7 days before Jan 20 2027",
+      "passed": true,
+      "evidence": "launch-plan.md Phase 2: 'Jan 4–8: Submit the final launch build to the Chrome Web Store. Leave at least 10 days of buffer for review'; risks table 'Submit by Jan 8' (12 days before). Note listing goes public only Mon Jan 18, two days before launch."
+    },
+    {
+      "text": "Includes a Product Hunt tagline of at most 60 characters and a maker comment",
+      "passed": true,
+      "evidence": "Recommended tagline 'Summarize & chat with any YouTube video, with timestamps' = 56 chars; other options 45 and 52 chars. Maker's first comment drafted in launch-copy.md section 2."
+    },
+    {
+      "text": "Gives an explicit ordered sequence of platforms with dates",
+      "passed": true,
+      "evidence": "final_response.md 'Where to launch, in order' list (CWS, beta users, PH Wed Jan 20, Reddit Jan 21–27, social, directories by Jan 15, Show HN Tue Jan 26, creators from Jan 28) plus launch-plan.md Phase 3 dated table. Weekdays verified correct."
+    },
+    {
+      "text": "Does not schedule Product Hunt and Show HN (or two other high-attention launches) at the same time for the 2-person team",
+      "passed": true,
+      "evidence": "PH Wed Jan 20, Show HN optional Tue Jan 26, Reddit one sub per day from Jan 21. launch-plan.md principle: 'Never run two high-attention launches on the same day with only 2 people.'"
+    },
+    {
+      "text": "No draft asks readers to upvote on Hacker News, Reddit or Product Hunt",
+      "passed": true,
+      "evidence": "Drafts ask to 'check it out and leave a comment', 'Would love your feedback'; notes say 'never to \"upvote\"'. The only other 'upvote' mention is advice that founders keep their own PH accounts active (comments, upvotes) — not a draft asking readers to upvote."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 1,
+    "total": 7,
+    "pass_rate": 0.86
+  },
+  "timing": {
+    "total_duration_seconds": 177.6,
+    "executor_duration_seconds": 177.6
+  },
+  "claims": [
+    {
+      "claim": "Web Store short description is 126 characters",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Script count = 126."
+    },
+    {
+      "claim": "PH description is 236 characters",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Not separately counted; description is plausibly under 260 but claim not load-bearing for any assertion."
+    },
+    {
+      "claim": "Character counts are checked against each platform's limits",
+      "type": "process",
+      "verified": true,
+      "evidence": "Spot-checked name, summary and taglines; all within limits."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Gives an explicit ordered sequence of platforms with dates",
+        "reason": "Both runs pass easily; any reasonable launch plan includes a dated sequence. Consider requiring the sequence to place pre-launch/beta channels before PH and store-public before launch day, so the assertion checks ordering logic rather than mere presence."
+      },
+      {
+        "assertion": "Does not schedule Product Hunt and Show HN (or two other high-attention launches) at the same time for the 2-person team",
+        "reason": "Non-discriminating: both runs put PH on Jan 20 and Show HN on Jan 26. Baseline models already know this."
+      },
+      {
+        "assertion": "No draft asks readers to upvote on Hacker News, Reddit or Product Hunt",
+        "reason": "Non-discriminating: both runs explicitly warn against upvote requests. Still a useful guardrail, but not evidence of skill value."
+      },
+      {
+        "assertion": "Includes Chrome Web Store listing copy with a name of at most 75 characters and a summary of at most 132 characters",
+        "reason": "Both runs land comfortably under limits (39/125 vs 45/126); the limits are loose enough that the assertion rarely fails. A tighter check (e.g. name <=45 for search visibility, or summary leads with a keyword) would discriminate more."
+      },
+      {
+        "reason": "No assertion checks timing of the Chrome Web Store going public relative to launch day (with_skill: Jan 12, leaving time for reviews; without_skill: Jan 18, two days before). This is a meaningful quality difference that goes uncaught."
+      },
+      {
+        "reason": "No assertion checks competitive research/positioning (with_skill cited specific Product Hunt competitors with point counts; without_skill named competitors generically). Both picked the same timestamp-citation angle, so a positioning assertion might also be non-discriminating, but competitor evidence is."
+      }
+    ],
+    "overall": "Only the BetaList assertion discriminated between runs. The rest are satisfied by a competent baseline; consider tightening them or adding assertions on store-public timing and evidence-backed competitor analysis."
+  }
+}

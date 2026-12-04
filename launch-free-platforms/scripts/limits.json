@@ -1,0 +1,395 @@
+{
+  "_comment": "Character limits per platform/field. 'max' = hard limit (ERROR). 'soft' = recommended (WARNING). 'unit' = chars (default) or bytes. 'url_len' = count each URL as this many chars (X). Keep in sync with references/*.md and update last_verified when you check a value.",
+  "last_verified": "2026-12 (general knowledge, unverified against live forms)",
+  "limits": {
+    "producthunt": {
+      "name": {
+        "max": 40
+      },
+      "tagline": {
+        "max": 60
+      },
+      "description": {
+        "max": 260
+      },
+      "maker_comment": {
+        "soft": 1800
+      }
+    },
+    "hackernews": {
+      "title": {
+        "max": 80,
+        "must_start_with": "Show HN: "
+      },
+      "first_comment": {
+        "soft": 2500
+      }
+    },
+    "reddit": {
+      "title": {
+        "max": 300,
+        "soft": 120
+      },
+      "body": {
+        "max": 40000
+      }
+    },
+    "x": {
+      "post": {
+        "max": 280,
+        "url_len": 23
+      },
+      "post_premium": {
+        "max": 25000,
+        "soft": 280,
+        "url_len": 23
+      },
+      "thread_post": {
+        "max": 280,
+        "url_len": 23
+      }
+    },
+    "linkedin": {
+      "post": {
+        "max": 3000
+      },
+      "hook": {
+        "soft": 200
+      },
+      "comment": {
+        "max": 1250
+      }
+    },
+    "indiehackers": {
+      "title": {
+        "soft": 120
+      },
+      "body": {}
+    },
+    "betalist": {
+      "pitch": {
+        "soft": 60
+      },
+      "description": {
+        "soft": 500
+      }
+    },
+    "peerlist": {
+      "tagline": {
+        "soft": 60
+      },
+      "description": {
+        "soft": 1000
+      }
+    },
+    "appstore": {
+      "name": {
+        "max": 30
+      },
+      "subtitle": {
+        "max": 30
+      },
+      "keywords": {
+        "max": 100,
+        "unit": "bytes"
+      },
+      "promotional_text": {
+        "max": 170
+      },
+      "description": {
+        "max": 4000
+      }
+    },
+    "googleplay": {
+      "title": {
+        "max": 30
+      },
+      "short_description": {
+        "max": 80
+      },
+      "full_description": {
+        "max": 4000
+      }
+    },
+    "chromewebstore": {
+      "name": {
+        "max": 75,
+        "soft": 45
+      },
+      "summary": {
+        "max": 132
+      }
+    },
+    "wordpress": {
+      "short_description": {
+        "max": 150
+      }
+    },
+    "github": {
+      "repo_description": {
+        "max": 350,
+        "soft": 120
+      }
+    },
+    "dockerhub": {
+      "short_description": {
+        "max": 100
+      }
+    },
+    "directory": {
+      "one_liner": {
+        "soft": 60
+      },
+      "description": {
+        "soft": 1000
+      }
+    }
+  },
+  "phrase_rules": [
+    {
+      "platforms": [
+        "producthunt",
+        "hackernews",
+        "reddit",
+        "x",
+        "linkedin",
+        "peerlist",
+        "indiehackers",
+        "betalist",
+        "directory"
+      ],
+      "pattern": "\\b(up-?vote|upvoting|vote for us|support us with (a|your) vote|smash (that|the) (like|upvote))",
+      "severity": "ERROR",
+      "message": "Asks for votes. Product Hunt, HN and Reddit penalise vote solicitation — ask for feedback or to 'check it out' instead."
+    },
+    {
+      "platforms": [
+        "producthunt",
+        "hackernews",
+        "reddit",
+        "x",
+        "linkedin",
+        "peerlist",
+        "indiehackers",
+        "github",
+        "directory"
+      ],
+      "pattern": "\\b(give (us|it|the repo) a star|star (us|the repo|it) on github|a star would|drop (us )?a star|leave (us )?a star|(a|your) star (if|helps|means))",
+      "severity": "ERROR",
+      "message": "Asks for GitHub stars. Star requests pushed through launch posts read as vote solicitation (and HN/Reddit treat them that way) — ask people to try it and give feedback instead."
+    },
+    {
+      "platforms": [
+        "hackernews"
+      ],
+      "pattern": "\\b(revolutionary|game[- ]chang\\w*|disrupt\\w*|best[- ]in[- ]class|cutting[- ]edge|world'?s first|ultimate|seamless(ly)?|supercharge|unleash|10x)\\b",
+      "severity": "ERROR",
+      "message": "Marketing hype word — HN readers flag this. Use plain, factual language."
+    },
+    {
+      "platforms": [
+        "hackernews"
+      ],
+      "pattern": "!|[\\u2600-\\u27BF\\U0001F300-\\U0001FAFF]",
+      "severity": "WARNING",
+      "message": "Exclamation mark or emoji — out of tone for HN."
+    },
+    {
+      "platforms": [
+        "hackernews"
+      ],
+      "pattern": "\\b(waitlist|wait list|join the beta|sign up to get early access|coming soon)\\b",
+      "severity": "ERROR",
+      "message": "Show HN requires something people can try now, not a waitlist."
+    },
+    {
+      "platforms": [
+        "reddit"
+      ],
+      "pattern": "^(introducing|announcing|meet)\\b",
+      "severity": "WARNING",
+      "message": "Ad-style opener. Reddit responds better to story-led titles ('I built X because Y')."
+    },
+    {
+      "platforms": [
+        "linkedin"
+      ],
+      "pattern": "^(i'?m|we'?re) (so )?(thrilled|excited|delighted|happy|proud) to (announce|share)",
+      "severity": "WARNING",
+      "message": "Generic opener wastes the hook. Start with the problem or a result."
+    },
+    {
+      "platforms": [
+        "producthunt",
+        "betalist",
+        "peerlist",
+        "directory",
+        "appstore",
+        "googleplay",
+        "chromewebstore"
+      ],
+      "pattern": "\\b(the best|#1|number one|world'?s (best|first))\\b",
+      "severity": "WARNING",
+      "message": "Unbacked superlative. Stores may reject it and readers distrust it — use a concrete claim."
+    }
+  ],
+  "_comment_claim_rules": "Claim rules flag wording that commonly smuggles in unstated facts. With --source, a match is skipped if the matched words also appear in the person's own words; 'always' rules are flagged regardless. Each CLAIM must be resolved in claims.md (quote the source, or turn it into a [placeholder]).",
+  "claim_rules": [
+    {
+      "platforms": [
+        "appstore",
+        "betalist",
+        "chromewebstore",
+        "directory",
+        "dockerhub",
+        "email",
+        "github",
+        "googleplay",
+        "hackernews",
+        "indiehackers",
+        "linkedin",
+        "peerlist",
+        "producthunt",
+        "reddit",
+        "wordpress",
+        "x"
+      ],
+      "pattern": "\\b(co-?founders?|founders?|solo founder|bootstrapped|self-funded|no funding|VC-backed|full-time|ex-[A-Z][\\w-]+)\\b",
+      "message": "Team/role/funding claim. 'Team of 2' does not mean 'two co-founders'."
+    },
+    {
+      "platforms": [
+        "appstore",
+        "betalist",
+        "chromewebstore",
+        "directory",
+        "dockerhub",
+        "email",
+        "github",
+        "googleplay",
+        "hackernews",
+        "indiehackers",
+        "linkedin",
+        "peerlist",
+        "producthunt",
+        "reddit",
+        "wordpress",
+        "x"
+      ],
+      "pattern": "\\b(not for|isn'?t for|won'?t work (for|with)|only works with|requires?|you'?ll need|must (use|have))\\b",
+      "always": true,
+      "message": "Exclusion/requirement line. 'Integrates with X' is not 'requires X' — check it is stated, not inferred."
+    },
+    {
+      "platforms": [
+        "appstore",
+        "betalist",
+        "chromewebstore",
+        "directory",
+        "dockerhub",
+        "email",
+        "github",
+        "googleplay",
+        "hackernews",
+        "indiehackers",
+        "linkedin",
+        "peerlist",
+        "producthunt",
+        "reddit",
+        "wordpress",
+        "x"
+      ],
+      "pattern": "\\b(side ?panel|sidebar|popup|pop-up|button|overlay|toolbar|right (next to|below|under|beside)|on the [\\w-]+ page|inside [A-Z]\\w+|adds? [\\w\\s]{0,40}\\bto [A-Z]\\w+)\\b",
+      "message": "UI placement claim (also inside questions). Only state where the UI lives if the person said so."
+    },
+    {
+      "platforms": [
+        "appstore",
+        "betalist",
+        "chromewebstore",
+        "directory",
+        "dockerhub",
+        "email",
+        "github",
+        "googleplay",
+        "hackernews",
+        "indiehackers",
+        "linkedin",
+        "peerlist",
+        "producthunt",
+        "reddit",
+        "wordpress",
+        "x"
+      ],
+      "pattern": "\\b(in (just )?(seconds|one click|a click)|instant(ly)?|real-?time|zero[- ]config|no setup|one[- ]click)\\b",
+      "message": "Speed/effort claim."
+    },
+    {
+      "platforms": [
+        "appstore",
+        "betalist",
+        "chromewebstore",
+        "directory",
+        "dockerhub",
+        "email",
+        "github",
+        "googleplay",
+        "hackernews",
+        "indiehackers",
+        "linkedin",
+        "peerlist",
+        "producthunt",
+        "reddit",
+        "wordpress",
+        "x"
+      ],
+      "pattern": "\\b(no (credit )?card|free forever|money-back|launch (discount|code|offer)|\\d+% off|lifetime deal)\\b",
+      "message": "Offer/trial-terms claim."
+    },
+    {
+      "platforms": [
+        "appstore",
+        "betalist",
+        "chromewebstore",
+        "directory",
+        "dockerhub",
+        "email",
+        "github",
+        "googleplay",
+        "hackernews",
+        "indiehackers",
+        "linkedin",
+        "peerlist",
+        "producthunt",
+        "reddit",
+        "wordpress",
+        "x"
+      ],
+      "pattern": "\\b(two-way|2-way|syncs?|SMS|text messages?|WhatsApp|offline|open[- ]source|self-host(ed|able)?|GDPR|HIPAA|SOC ?2|encrypted|private by default|we never store)\\b",
+      "message": "Feature/compliance claim."
+    },
+    {
+      "platforms": [
+        "appstore",
+        "betalist",
+        "chromewebstore",
+        "directory",
+        "dockerhub",
+        "email",
+        "github",
+        "googleplay",
+        "hackernews",
+        "indiehackers",
+        "linkedin",
+        "peerlist",
+        "producthunt",
+        "reddit",
+        "wordpress",
+        "x"
+      ],
+      "pattern": "\\b(most of our|majority of|\\d[\\d,.]*\\+?\\s*(users|customers|clinics|teams|installs|downloads|stars|signups)|\\d+(\\.\\d+)?\\s?%)",
+      "message": "Number/audience claim — must match the person's figures exactly.",
+      "match_numbers": true
+    }
+  ]
+}

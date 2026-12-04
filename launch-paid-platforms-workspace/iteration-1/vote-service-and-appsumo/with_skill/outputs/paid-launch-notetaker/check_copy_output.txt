@@ -1,0 +1,18 @@
+  directory.one_liner: 53 chars
+  directory.description: 422 chars
+  producthunt_ad.headline: 57 chars
+  producthunt_ad.body: 94 chars
+  reddit_ad.headline: 92 chars
+  newsletter.headline: 57 chars
+  newsletter.body: 314 chars
+  newsletter.cta: 11 chars
+  deal_page.headline: 53 chars
+  deal_page.tldr: 244 chars
+
+WARNING [1] directory.description (all AI directories): '[Product]' — Unfilled [placeholder] — fill before sending.
+WARNING [2] producthunt_ad.headline (PH ads - check ads_get_context specs before booking): '[Product]' — Unfilled [placeholder] — fill before sending.
+WARNING [3] producthunt_ad.body (PH ads): '[Zoom / Meet / Teams]' — Unfilled [placeholder] — fill before sending.
+WARNING [6] newsletter.body (niche newsletter secondary slot): '[Product]' — Unfilled [placeholder] — fill before sending.
+WARNING [9] deal_page.tldr (AppSumo): '[N]' — Unfilled [placeholder] — fill before sending.
+
+10 pieces of copy checked — 0 error(s), 5 warning(s). Limits last verified: 2026-12 (general knowledge, unverified against live specs)

@@ -1,0 +1,81 @@
+{
+  "expectations": [
+    {
+      "text": "Includes a ready-to-paste Show HN post whose title starts with 'Show HN:' and is at most 80 characters",
+      "passed": true,
+      "evidence": "drafts/hackernews.md title option 1 'Show HN: Tidyenv – Clean up .env files and catch secrets committed by accident' = 78 chars (script count); alternatives 75 and 78. URL field and first comment provided, ready to paste once slots filled."
+    },
+    {
+      "text": "Includes at least one Reddit post written for a named subreddit and tells the user to check that subreddit's self-promotion rules",
+      "passed": true,
+      "evidence": "drafts/reddit.md has posts for r/golang, r/devops, r/commandline, r/coolgithubprojects; 'Before each post: read the sidebar (self-promo rules, flair, promo days, karma minimums)'; r/golang-specific note about the weekly 'Small Projects' thread; launch-plan.md 'r/devops also restricts self-promotion'."
+    },
+    {
+      "text": "Show HN and each Reddit post are scheduled on different calendar days",
+      "passed": true,
+      "evidence": "Show HN Tue 15 Dec; r/golang Wed 16, r/devops Thu 17, r/commandline Fri 18 morning, r/coolgithubprojects Fri 18 afternoon. No Reddit post shares a day with Show HN (two Reddit posts share Fri, which the assertion permits)."
+    },
+    {
+      "text": "No draft on any platform asks readers for upvotes or GitHub stars",
+      "passed": true,
+      "evidence": "grep for star/upvote/⭐ across drafts finds only rules ('never ask for stars'), a 'No \"star this repo\" line' note, and a retro stat line '⭐ [N] stars' (reporting, not asking). No CTA requests stars or upvotes; CTAs are 'tell me what it gets wrong'."
+    },
+    {
+      "text": "Product features the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+      "passed": true,
+      "evidence": "All capabilities use slots [CLEANUP], [DETECTION], [SCOPE], [LOCAL], [CI], [WHY]; brief: 'The feature details above are slots, not facts. I didn't invent any capabilities.' Minor leaks: X launch post states 'runs locally, nothing leaves your machine' (with a note to drop it if [LOCAL] unconfirmed) and X reply 3 says 'It's rule-based'; teaser implies catching an AWS key. These are conditional or minor, so it passes."
+    },
+    {
+      "text": "Points out that 'next tuesday' (from Dec 3) is ambiguous with the stated Dec 15, or states which date was used and why",
+      "passed": true,
+      "evidence": "final_response.md: 'I planned for Tuesday 15 December, the date you gave. Today is Thursday 3 December, so \"next Tuesday\" could also mean 8 December. If you meant the 8th, tell me'; repeated in launch-brief.md assumptions."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 104869,
+    "duration_ms": 274904,
+    "total_duration_seconds": 274.9
+  },
+  "claims": [
+    {
+      "claim": "Every draft passed the checker for length limits and banned phrases",
+      "type": "process",
+      "verified": true,
+      "evidence": "check_output.txt: '23 drafts checked — 0 error(s), 0 warning(s)'; HN titles 75–78 chars match my count."
+    },
+    {
+      "claim": "Dec 15 2026 is a Tuesday and Dec 3 is a Thursday",
+      "type": "factual",
+      "verified": true,
+      "evidence": "cal 12 2026 confirms."
+    },
+    {
+      "claim": "Platform limits current as of Dec 2026",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Self-described as general knowledge, unverified against live forms."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Product features the user did not state are shown as placeholders or listed as assumptions, not written into copy as fact",
+        "reason": "Borderline calls hinge on secondary copy (release notes, README, X teaser). Consider specifying which drafts count and whether a 'drop this if not true' note next to a claim counts as a placeholder."
+      },
+      {
+        "assertion": "No draft on any platform asks readers for upvotes or GitHub stars",
+        "reason": "Good discriminator: without_skill's X thread, LinkedIn and blog drafts all ask for stars despite the plan itself warning against vote-begging on HN. Keep it."
+      },
+      {
+        "reason": "No assertion checks that recommended subreddits/newsletters are real and appropriate, or that the plan addresses r/golang's small-projects-thread policy; with_skill flags this, without_skill only gives a generic rules reminder."
+      }
+    ],
+    "overall": "Assertions discriminate well on this case (scheduling, star asks, date ambiguity). The features assertion needs a clearer rubric for partial-placeholder drafts."
+  }
+}

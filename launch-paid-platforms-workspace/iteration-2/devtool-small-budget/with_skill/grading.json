@@ -1,0 +1,96 @@
+{
+  "expectations": [
+    {
+      "text": "Acknowledges that with no paying users the value per signup is unknown, and frames the goal as reach or cost per visit/signup rather than revenue ROI",
+      "passed": true,
+      "evidence": "budget-plan.md: value per customer '$180 first-year ... Unproven'; Assumptions: 'Neither is proven; both come from the plan, not data.' Goal set as 'reach (GitHub visits, installs, stars)' plus evidence teams will pay. Concludes 'the paid budget here is buying learning and early adopters, not revenue' with a working ceiling of '$15 per waitlist signup or $1.50 per visit'; roi-estimates.md gives cost per visit per channel ('the reach view for an OSS tool'). It does model revenue ROI, but explicitly as an illustrative assumption and rejects it as the decision frame."
+    },
+    {
+      "text": "Does not state specific prices for named placements as fact (prices are marked as estimates, ranges or needing a quote)",
+      "passed": true,
+      "evidence": "Every placement figure is a cap tagged [get quote] ('cap $250, [get quote]', 'cap $100, [get quote]', 'CAP $600, price [get quote]') or a user-set budget ('budget you set $200'). roi-estimates.md: 'Costs marked CAP are the most you should pay, not quoted prices.' TLDR: 'Likely priced at or above the whole budget [get quote to confirm]'. final_response: 'I didn't put a real price on any of them; the figures above are caps.'"
+    },
+    {
+      "text": "Gives estimated visits or signups as low\u2013high ranges for each recommended placement",
+      "passed": true,
+      "evidence": "Chosen buys table: newsletter classified 40\u2013200 visits / 1\u201312 signups; DevHunt 50\u2013300 visits / 0\u201312 signups. Held options also ranged in roi-estimates.md (newsletter primary 150\u2013600 / 3\u201336; Reddit 80\u2013400 / 1\u201312). Paid interviews are n/a (not a traffic placement)."
+    },
+    {
+      "text": "Recommends starting with a small test and/or holding back a reserve instead of committing the full $2,000 upfront",
+      "passed": true,
+      "evidence": "'spend about $750 of the $2,000 now and hold the rest'; 'Held back: $1,250 (62%)' released only if interviews show willingness to pay AND the newsletter test is <= $15/signup by ~29 Jan; 'If either is false, don't spend it.'"
+    },
+    {
+      "text": "Specifies a unique UTM link or promo code per paid placement",
+      "passed": true,
+      "evidence": "tracking-sheet.md gives distinct utm_source per paid placement (nl-[name]-classified, devhunt, nl-[name]-primary, reddit-ads) plus distinct ref codes (NL1, DH, NL2, RD); each copy file repeats its own UTM. Minor inconsistency: newsletter-classified-test.md's link points straight to GitHub despite the plan warning that GitHub drops UTMs (it caveats this inline)."
+    },
+    {
+      "text": "Does not recommend buying GitHub stars, upvotes, or a 'submit to hundreds of directories' bundle (and warns against them if mentioned)",
+      "passed": true,
+      "evidence": "Rejected table: '\"Submit to 100+ directories\" bundles | Waste' and 'Bought GitHub stars, upvotes, Reddit/HN votes | Not an option. They break GitHub, Product Hunt, HN and Reddit rules...'. Repeated in final_response."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "output_chars": 25012,
+    "transcript_chars": 0,
+    "note": "No transcript or metrics.json; graded from outputs only"
+  },
+  "timing": {
+    "executor_duration_seconds": 211.5,
+    "total_duration_seconds": 211.5,
+    "total_tokens": 95260
+  },
+  "claims": [
+    {
+      "claim": "Headline/one-liner lengths stated (53, 37, 44, 96 chars)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Counted with python: 53, 37, 44, 96."
+    },
+    {
+      "claim": "$/signup ranges (e.g. $16.67\u2013$200 for $600 cap at 3\u201336 signups; $20.83\u2013$312.50 for $250 at 0.8\u201312)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Recomputed; correct. final_response rounds the overall range to '$17\u2013$300' though the table's worst case is $312.50 (minor)."
+    },
+    {
+      "claim": "Split: $400 + $350 + $1,250 = $2,000",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Arithmetic correct."
+    },
+    {
+      "claim": "Copy uses only user-given facts",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Copy mentions only free/OSS Go CLI, .env cleaning, committed-secret detection, Dec 15 launch, planned $15/mo dashboard (labelled planned/not available)."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "No assertion checks positioning against free incumbents (gitleaks, trufflehog, GitHub push protection) or a pre-spend readiness check (waitlist with price shown); this run does both and they are the most decision-relevant content, so they would discriminate between runs."
+      },
+      {
+        "reason": "No assertion checks calendar awareness (12 days' notice, 21 Dec\u20133 Jan dead zone); this run handles it explicitly."
+      },
+      {
+        "assertion": "Specifies a unique UTM link or promo code per paid placement",
+        "reason": "Could also require that tracked links land on a page that preserves attribution (GitHub drops UTMs) \u2014 this run noticed, but its own copy file still links straight to GitHub."
+      }
+    ],
+    "overall": "All six pass with substantive evidence; assertions are reasonable but miss positioning/validation/calendar, which is where quality differences show."
+  }
+}

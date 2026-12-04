@@ -1,0 +1,39 @@
+name,url,category,cost,best_for,notes,last_verified
+Uneed,https://www.uneed.best,launch-platform,free queue / paid skip,saas;ai;dev;consumer;extension,Daily launches; free tier has a waiting list (paid upgrade exists — see launch-paid-platforms),unverified
+Microlaunch,https://microlaunch.net,launch-platform,free / paid,saas;ai;consumer,Month-long launch cycles (paid upgrade exists — see launch-paid-platforms),unverified
+Fazier,https://fazier.com,launch-platform,free / paid,saas;ai;dev;consumer,Daily launches with badges (paid upgrade exists — see launch-paid-platforms),unverified
+TinyLaunch,https://www.tinylaunch.com,launch-platform,free / paid,saas;ai;consumer,Weekly launches for small makers (paid upgrade exists — see launch-paid-platforms),unverified
+Launching Next,https://www.launchingnext.com,launch-platform,free / paid,saas;ai;consumer,Startup directory with newsletter (paid upgrade exists — see launch-paid-platforms),unverified
+Tiny Startups,https://www.tinystartups.com,launch-platform,free / paid,saas;ai;consumer,Directory + newsletter (paid upgrade exists — see launch-paid-platforms),unverified
+DevHunt,https://devhunt.org,launch-platform,free / paid,dev;opensource,Launch platform for developer tools (paid upgrade exists — see launch-paid-platforms),unverified
+StartupBase,https://startupbase.io,launch-platform,free,saas;consumer,Smaller community,unverified
+Startup Stash,https://startupstash.com,directory,free / paid,saas;ai,Curated resource directory (paid upgrade exists — see launch-paid-platforms),unverified
+Betabound,https://www.betabound.com,beta-testers,free,consumer;mobile,Beta tester recruitment,unverified
+SaaSHub,https://www.saashub.com,directory,free / paid,saas;dev;ai,Alternatives directory; good SEO (paid upgrade exists — see launch-paid-platforms),unverified
+AlternativeTo,https://alternativeto.net,directory,free,saas;consumer;dev;mobile;opensource,List as an alternative to a well-known product,unverified
+Slant,https://www.slant.co,directory,free,dev;consumer;opensource,Community-ranked comparisons,unverified
+StackShare,https://stackshare.io,directory,free,dev;saas,Tools in tech stacks,unverified
+SaaSworthy,https://www.saasworthy.com,directory,free / paid,saas,B2B software directory (paid upgrade exists — see launch-paid-platforms),unverified
+G2,https://www.g2.com,review-site,free listing / paid plans,saas,Major B2B review site; seed with real customer reviews (paid upgrade exists — see launch-paid-platforms),unverified
+Capterra,https://www.capterra.com,review-site,free listing / PPC,saas,Gartner network (also GetApp; Software Advice),unverified
+TrustRadius,https://www.trustradius.com,review-site,free listing,saas,B2B reviews,unverified
+Futurepedia,https://www.futurepedia.io,ai-directory,paid / free queue,ai,Large AI directory (paid upgrade exists — see launch-paid-platforms),unverified
+Toolify,https://www.toolify.ai,ai-directory,paid / free queue,ai,AI tool directory (paid upgrade exists — see launch-paid-platforms),unverified
+Future Tools,https://www.futuretools.io,ai-directory,free (curated),ai,Curated; not guaranteed to list,unverified
+TopAI.tools,https://topai.tools,ai-directory,free / paid,ai,AI tool directory (paid upgrade exists — see launch-paid-platforms),unverified
+AI Tool Hunt,https://www.aitoolhunt.com,ai-directory,free / paid,ai,AI tool directory (paid upgrade exists — see launch-paid-platforms),unverified
+Official MCP Registry,https://registry.modelcontextprotocol.io,ai-registry,free,ai;dev,Publish MCP servers via server.json,unverified
+skills.sh,https://skills.sh,ai-registry,free,ai;dev,Claude/agent skills registry,unverified
+Hugging Face Spaces,https://huggingface.co/spaces,ai-registry,free,ai;opensource,Hosted demos; can trend,unverified
+Dev.to,https://dev.to,community,free,dev;opensource;ai,Launch write-up / tutorial,unverified
+Hashnode,https://hashnode.com,community,free,dev;opensource,Developer blogging,unverified
+Lobsters,https://lobste.rs,community,free (invite only),dev;opensource,Technical; strict self-promo norms,unverified
+Hacker Noon,https://hackernoon.com,community,free,dev;ai;saas,Editorial review of submitted stories,unverified
+Console.dev,https://console.dev,newsletter,free (curated),dev;opensource,Dev tools newsletter; submission form,unverified
+Changelog News,https://changelog.com/news,newsletter,free,dev;opensource,Submit news,unverified
+TLDR,https://tldr.tech,newsletter,free submit / paid sponsor,dev;ai;saas,Tech newsletters by topic (paid upgrade exists — see launch-paid-platforms),unverified
+Ben's Bites,https://www.bensbites.com,newsletter,free submit / paid,ai,AI newsletter (paid upgrade exists — see launch-paid-platforms),unverified
+Product Hunt (Tier 1),https://www.producthunt.com,launch-platform,free,saas;ai;dev;consumer;mobile;extension,See tier1/producthunt.md,unverified
+BetaList (Tier 1),https://betalist.com,launch-platform,free queue / paid,saas;ai;consumer;mobile,See tier1/betalist.md (paid upgrade exists — see launch-paid-platforms),unverified
+Peerlist Launchpad (Tier 1),https://peerlist.io/launchpad,launch-platform,free,dev;ai;opensource;saas,See tier1/peerlist.md,unverified
+Indie Hackers (Tier 1),https://www.indiehackers.com,community,free,saas;consumer,See tier1/indiehackers.md,unverified

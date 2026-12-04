@@ -1,0 +1,14 @@
+[
+  {"name": "Go-focused weekly newsletter, primary slot (e.g. Golang Weekly) - CAP $600, price [get quote]", "cost": 600,
+   "visits": [150, 600], "signup_rate": [0.02, 0.06]},
+  {"name": "DevOps/AppSec newsletter, classified/secondary slot - CAP $250, price [get quote]", "cost": 250,
+   "visits": [40, 200], "signup_rate": [0.02, 0.06]},
+  {"name": "DevHunt promoted slot (launch week)", "cost": "[get quote]",
+   "visits": [50, 300], "signup_rate": [0.01, 0.04]},
+  {"name": "EthicalAds test on dev/docs sites - budget you set $300", "cost": 300,
+   "visits": [100, 400], "signup_rate": [0.01, 0.03]},
+  {"name": "Reddit promoted post r/golang r/devops - budget you set $200", "cost": 200,
+   "visits": [80, 400], "signup_rate": [0.01, 0.03]},
+  {"name": "Product Hunt ads (REJECTED - shown for comparison)", "cost": "[get quote]",
+   "visits": [100, 600], "signup_rate": [0.005, 0.02]}
+]

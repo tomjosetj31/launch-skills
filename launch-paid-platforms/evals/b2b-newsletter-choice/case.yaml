@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: b2b-newsletter-choice
+expected_outcome: |
+  Computes what a trial signup is worth (~$79×18×25% ≈ $355), concludes TLDR is a poor audience fit for dental clinic owners, recommends better-fit paid options, writes sponsor copy for the pick within format norms with no risky claims, and gives a schedule or stop rule.
