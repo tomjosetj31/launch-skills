@@ -1,0 +1,50 @@
+[
+  {
+    "platform": "newsletter",
+    "field": "headline",
+    "note": "Dentistry Today",
+    "text": "Scheduling and recall reminders for small dental clinics"
+  },
+  {
+    "platform": "newsletter",
+    "field": "body",
+    "note": "Dentistry Today",
+    "text": "If recall reminders slip when the front desk gets busy, chairs go empty. Chairside puts appointment scheduling and recall reminders in one place, built for small dental clinics, for $79 a month. If your clinic sees a January rush, it's a good time to get recall running before the book fills up. [One line of proof from a current clinic: a quote or result, with permission.] Dentistry Today readers: use code DTODAY27 for [reader offer, e.g. a longer trial: confirm].\n\nStart a free trial: chairside.[domain]/?utm_source=dentistrytoday&utm_medium=paid&utm_campaign=launch"
+  },
+  {
+    "platform": "newsletter",
+    "field": "cta",
+    "note": "Dentistry Today",
+    "text": "Start a free trial"
+  },
+  {
+    "platform": "newsletter",
+    "field": "headline",
+    "note": "AADOM",
+    "text": "Scheduling and recall reminders, in one place"
+  },
+  {
+    "platform": "newsletter",
+    "field": "body",
+    "note": "AADOM",
+    "text": "Office managers keep the schedule full. Chairside handles appointment scheduling and recall reminders in one place, built for small dental clinics, for $79 a month. Start the year with recall running, not a to-do list. [One line of proof from a current clinic's office manager, with permission.] AADOM members: use code AADOM27 for [reader offer: confirm].\n\nStart a free trial: chairside.[domain]/?utm_source=aadom&utm_medium=paid&utm_campaign=launch"
+  },
+  {
+    "platform": "newsletter",
+    "field": "cta",
+    "note": "AADOM",
+    "text": "Start a free trial"
+  },
+  {
+    "platform": "directory",
+    "field": "one_liner",
+    "note": "Capterra listing",
+    "text": "Scheduling + recall reminders for small dental clinics"
+  },
+  {
+    "platform": "directory",
+    "field": "description",
+    "note": "Capterra listing",
+    "text": "Chairside is scheduling and recall-reminder software for small dental clinics. Book appointments and send recall reminders from one place, so patients due for a visit hear from you. $79 per month, with a free trial. [Add 1-2 specifics you can back: setup time, integrations, a customer quote.]"
+  }
+]

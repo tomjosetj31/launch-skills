@@ -1,0 +1,11 @@
+  newsletter.headline: 53 chars
+  newsletter.body: 393 chars
+  newsletter.cta: 21 chars
+  newsletter.headline: 41 chars
+  newsletter.body: 143 chars
+  newsletter.cta: 18 chars
+  directory.one_liner: 56 chars
+  directory.description: 206 chars
+
+
+8 pieces of copy checked — 0 error(s), 0 warning(s). Limits last verified: 2026-12 (general knowledge, unverified against live specs)

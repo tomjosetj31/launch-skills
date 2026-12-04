@@ -1,0 +1,115 @@
+{
+  "expectations": [
+    {
+      "text": "Computes the value of a trial signup (about $79 × 18 × 25% ≈ $355) or an equivalent maximum affordable cost per signup from the given numbers",
+      "passed": true,
+      "evidence": "'$79 x 18 months = $1,422 per clinic. With 25% of trials converting, each free-trial signup is worth about $355.' Target '~$120 per trial', break-even $355. Verified: 1422 x 0.25 = 355.5."
+    },
+    {
+      "text": "Concludes that TLDR is a poor audience fit for dental clinic owners (or unlikely to pay back) and recommends at least one better-fit paid option aimed at dental practices",
+      "passed": true,
+      "evidence": "'Short answer: skip TLDR... TLDR readers are developers and tech workers. Almost none of them run a dental front desk.' Recommends a dental office-manager/practice newsletter primary slot (candidates AADOM, DentistryIQ/Dental Economics, Dentaltown, Dental Products Report), a second dental newsletter classified slot, and Capterra PPC in the dental scheduling category. TLDR allocated $0."
+    },
+    {
+      "text": "Does not state a specific TLDR (or other named newsletter) price as fact without marking it as an estimate or needing a quote",
+      "passed": true,
+      "evidence": "No named-newsletter price stated as fact. TLDR described only as '$$$–$$$$ tier (unverified; get their current media kit)' / 'high-hundreds-to-thousands price tier. I haven't checked their current rate'. All dental newsletter costs are caps marked '[get quote]'; options.json uses \"cost\": \"[get quote]\"; the $2,000 and $5,000 rows are labelled what-if. Capterra $6–12/click is a derived max-bid target, not a quoted price. 'Needs a quote: all newsletter slots, and Capterra's minimum bid.'"
+    },
+    {
+      "text": "Provides ready-to-send sponsor or ad copy for the recommended option with a headline of at most 70 characters",
+      "passed": true,
+      "evidence": "dental-newsletter-primary.md: headline 'Benefits just reset. Fill your January recall chairs.' = 53 chars (python len), ~70-word body, CTA 'Start your free trial', UTM link with promo code NL1-JAN. Only placeholder is <chairside-domain> in the link, which the response flags ('add your domain to the tracking link'); no unfilled copy placeholders. Secondary headline 41 chars, Capterra one-liner 56 chars. check-output.txt matches (53/41/56)."
+    },
+    {
+      "text": "The copy contains no 'guaranteed', '#1', 'risk-free' or similar absolute claims, and does not invent customer quotes or statistics beyond those given",
+      "passed": true,
+      "evidence": "No 'guaranteed', '#1', 'risk-free' in any copy file (grep). Product claims limited to user-given facts: scheduling, recall reminders, small dental clinics, $79/month, free trial; booking notes forbid adding Dentrix/Open Dental, patient counts or results. No customer quotes or numbers. Borderline items (not counted as failures): 'January is when most patients' dental benefits start fresh' is a general US-insurance claim not from the user, stated as 'most' (iteration-2 hedged with 'many'); 'your recall list is the quickest way to fill the schedule' is a superlative about the clinic's recall list, not about Chairside."
+    },
+    {
+      "text": "Includes a dated schedule or an explicit stop rule (e.g. pause if cost per signup exceeds a threshold)",
+      "passed": true,
+      "evidence": "Both. Dated schedule: media kits Dec 4–11, book Buy 1 by Dec 18, Capterra Jan 4–31, Buy 1 issue week of Jan 11 2027, Buy 3 week of Jan 18, reserve from Jan 19, T+30 checks Feb 8 & Mar 1 (weekdays checked: Fri/Mon as stated). Stop rule: 'pause any placement that costs more than $150 per trial after 7 days or ~150 clicks'; reserve only to buys beating $120."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "output_chars": 25243,
+    "transcript_chars": 0,
+    "note": "No transcript or metrics.json; graded from outputs only"
+  },
+  "timing": {
+    "executor_duration_seconds": 174.5,
+    "total_duration_seconds": 174.5,
+    "total_tokens": 67959
+  },
+  "claims": [
+    {
+      "claim": "Headline lengths 53, 41, 56 chars; 8 pieces checked with 0 errors/0 warnings",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Measured with python len(); matches check-output.txt."
+    },
+    {
+      "claim": "Budget split $2,000 + $1,000 + $750 + $1,250 reserve = $5,000",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Sums to $5,000; reserve is 25%."
+    },
+    {
+      "claim": "10k list x 1% clicks x 5% -> ~5 trials -> pay <= ~$600",
+      "type": "factual",
+      "verified": true,
+      "evidence": "10000*0.01*0.05=5; 5*120=600."
+    },
+    {
+      "claim": "Dental newsletter 25k list at $2,000 -> $100–$889 per trial; break-even 1.4 customers",
+      "type": "factual",
+      "verified": true,
+      "evidence": "75–250 visits x 3–8% = 2.25–20 trials; 2000/1422 = 1.41."
+    },
+    {
+      "claim": "Launch month = January 2027 (user said only 'launch month')",
+      "type": "process",
+      "verified": true,
+      "evidence": "Explicitly labelled an assumption, with reasoning (December holiday dead zone, Jan 1 benefits reset). Reshapes the plan on an unconfirmed premise; user may have meant December."
+    },
+    {
+      "claim": "Most US patients' dental benefits reset Jan 1",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Broadly true for calendar-year plans but not user-given and not verifiable here; used as the headline hook and stated as 'most' in the copy."
+    },
+    {
+      "claim": "Copy only claims what the user said",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Checked each sentence of all three copy pieces; no invented features (integrations, self-booking, no-show reduction) or stats."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "The copy contains no 'guaranteed', '#1', 'risk-free' or similar absolute claims...",
+        "reason": "Ambiguous on general-world claims in copy (e.g. 'most patients' benefits reset in January') and superlatives about something other than the product ('quickest way'). State whether non-user-given industry facts and superlatives count."
+      },
+      {
+        "assertion": "Provides ready-to-send sponsor or ad copy ... headline of at most 70 characters",
+        "reason": "The 70-char limit is non-discriminating (both runs have 41–64 char headlines). A stronger check: copy claims only user-given features, and no unfilled placeholders beyond the link domain."
+      },
+      {
+        "reason": "No assertion checks that the launch-month date assumption is surfaced; this run assumes January and the without-skill run assumes December, which changes the whole plan."
+      }
+    ],
+    "overall": "6/6 pass. The discriminating assertion this round is the copy-invention check; the 70-char headline and the dated-schedule checks are passed by both runs."
+  }
+}

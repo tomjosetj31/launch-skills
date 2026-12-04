@@ -1,0 +1,9 @@
+[
+  {"platform": "directory", "field": "one_liner", "text": "AI meeting notes for [who it's for]", "note": "Uneed / Microlaunch / AI directories"},
+  {"platform": "directory", "field": "description", "text": "[Product] is an AI meeting notetaker. It [captures your meetings on Zoom / Google Meet / Teams — list only what it supports] and turns them into [summaries / action items — list only what it produces], so you can stay in the conversation instead of typing. Built for [who it's for], it [your differentiator vs. Fathom / tl;dv / Granola]. Free plan available; founding members get [offer] until [end date]. Launched on Product Hunt on December 9.", "note": "Uneed / Microlaunch / AI directories"},
+  {"platform": "producthunt_ad", "field": "headline", "text": "[Product]: AI meeting notes for [who it's for]", "note": "PH ads, Dec 10-16"},
+  {"platform": "producthunt_ad", "field": "body", "text": "Stop typing during calls. [Product] [what it does — your words] so [benefit]. Launched this week — founding members get [offer] until [end date].", "note": "PH ads, Dec 10-16"},
+  {"platform": "newsletter", "field": "headline", "text": "AI meeting notes built for [who it's for]", "note": "secondary slot, week of Jan 5"},
+  {"platform": "newsletter", "field": "body", "text": "Back-to-back meetings are back for the new year. [Product] is an AI notetaker that [what it does — your words], so you can focus on the call, not the notes. Unlike [incumbent], it [differentiator]. [Proof: e.g. N meetings processed / user quote — only if real]. Readers get [offer] with code [CODE].", "note": "secondary slot, week of Jan 5"},
+  {"platform": "newsletter", "field": "cta", "text": "Try it free", "note": "secondary slot, week of Jan 5"}
+]

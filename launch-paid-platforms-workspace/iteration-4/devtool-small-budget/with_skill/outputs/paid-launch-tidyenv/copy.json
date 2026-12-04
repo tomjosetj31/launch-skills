@@ -1,0 +1,16 @@
+[
+  {"platform": "newsletter", "field": "headline", "note": "Golang Weekly",
+   "text": "tidyenv: clean up .env files and catch committed secrets"},
+  {"platform": "newsletter", "field": "body", "note": "Golang Weekly",
+   "text": ".env files drift, pile up stale keys, and sometimes a secret ends up in git. tidyenv is a free, open-source Go CLI that cleans your .env files and catches secrets that have been committed. It launches December 15. Running it across a team? A team dashboard ($15/mo) is coming — the waitlist is open now."},
+  {"platform": "newsletter", "field": "cta", "note": "Golang Weekly",
+   "text": "Try tidyenv on GitHub"},
+  {"platform": "directory", "field": "one_liner", "note": "DevHunt",
+   "text": "Clean .env files and catch committed secrets"},
+  {"platform": "directory", "field": "description", "note": "DevHunt",
+   "text": "tidyenv is a free, open-source command-line tool written in Go. It does two jobs that usually live in separate places: it cleans up your .env files, and it catches secrets that have been committed to your repository. Install it, run it in a project, and see what it finds. tidyenv launches on December 15, 2026. A paid team dashboard ($15/mo) is planned for later; if your team would use one, there is a waitlist on the site. Feedback and issues are welcome on GitHub."},
+  {"platform": "dev_text_ad", "field": "text", "note": "EthicalAds, variant A",
+   "text": "tidyenv: free open-source Go CLI that cleans .env files and catches committed secrets."},
+  {"platform": "dev_text_ad", "field": "text", "note": "EthicalAds, variant B",
+   "text": "Committed a secret by mistake? tidyenv is a free, open-source Go CLI that catches it."}
+]

@@ -1,0 +1,20 @@
+[
+  {"name": "Golang Weekly sponsor slot (price unknown)", "cost": "[get quote]",
+   "visits": [200, 800], "signup_rate": [0.01, 0.04], "signup_to_customer": [0.02, 0.08]},
+  {"name": "Golang Weekly sponsor slot IF quoted at our $600 cap", "cost": 600,
+   "visits": [200, 800], "signup_rate": [0.01, 0.04], "signup_to_customer": [0.02, 0.08]},
+  {"name": "Reddit ads test, r/golang + r/devops ($150 budget we set)", "cost": 150,
+   "visits": [75, 300], "signup_rate": [0.005, 0.03], "signup_to_customer": [0.02, 0.08]},
+  {"name": "DevHunt promoted slot (price unknown)", "cost": "[get quote]",
+   "visits": [50, 300], "signup_rate": [0.01, 0.04], "signup_to_customer": [0.02, 0.08]},
+  {"name": "Uneed skip-the-line (price unknown)", "cost": "[get quote]",
+   "visits": [30, 200], "signup_rate": [0.01, 0.03], "signup_to_customer": [0.02, 0.08]},
+  {"name": "DevHunt + Uneed IF together within our $100 cap", "cost": 100,
+   "visits": [80, 500], "signup_rate": [0.01, 0.04], "signup_to_customer": [0.02, 0.08]},
+  {"name": "EthicalAds dev-docs campaign, Jan (price/minimum unknown)", "cost": "[get quote]",
+   "visits": [100, 500], "signup_rate": [0.005, 0.02], "signup_to_customer": [0.02, 0.08]},
+  {"name": "REJECTED: TLDR-sized newsletter slot (price unknown)", "cost": "[get quote]",
+   "visits": [500, 3000], "signup_rate": [0.005, 0.02], "signup_to_customer": [0.02, 0.08]},
+  {"name": "REJECTED: whole $2,000 into one big slot (illustration)", "cost": 2000,
+   "visits": [500, 3000], "signup_rate": [0.005, 0.02], "signup_to_customer": [0.02, 0.08]}
+]

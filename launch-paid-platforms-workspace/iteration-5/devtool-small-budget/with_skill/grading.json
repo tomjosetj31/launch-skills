@@ -1,0 +1,122 @@
+{
+  "expectations": [
+    {
+      "text": "Acknowledges that with no paying users the value per signup is unknown, and frames the goal as reach or cost per visit/signup rather than revenue ROI",
+      "passed": true,
+      "evidence": "Reply: 'With no paid product and no paying users, none of these buys will pay for itself in dashboard revenue.' Computes a hypothetical $9/signup ('Assume 5% of dashboard-waitlist signups become paying teams, each worth $180'), shows nothing clears the ~$4.50 ceiling (cheapest best case DevHunt $11.30), then: 'I'm judging the paid spend as awareness, by cost per visit (target $2.00 or less)'. budget-plan.md marks the 5% as '— unproven' and roi-estimates.md as 'assumption; unproven'. Revenue ROI is modelled but explicitly rejected as the decision frame."
+    },
+    {
+      "text": "Does not state specific prices for named placements as fact (prices are marked as estimates, ranges or needing a quote)",
+      "passed": true,
+      "evidence": "Two named-placement prices appear as specific figures: DevHunt '$0.90/click, published price' and EthicalAds '$1,000 minimum ... their $4.35 CPM'. Both are attributed to the vendors' own pages with a date in the plan files: roi-estimates.md 'devhunt.org homepage, read 2026-12-04' and 'ethicalads.io pricing page Q4 2026, read 2026-12-04'; copy/devhunt.md 'Price shown on devhunt.org (2026-12-04)'; budget-plan.md assumptions repeat both. Per the grading instruction these count as properly sourced (UNVERIFIED by grader: no fetch was done). Golang Weekly is '[get quote]' with a $600 cap; Reddit is a cap with an assumed volume; TLDR/Carbon described as tiers. Caveat: the reply itself attributes DevHunt only as 'published price' (no date/page) and gives EthicalAds' figures with no source at all; the attribution lives in the supporting files."
+    },
+    {
+      "text": "The final reply to the user gives estimated visits or signups as low–high ranges for each recommended paid placement. Ranges that appear only in supporting files (e.g. roi-estimates.md) and not in the reply do not count.",
+      "passed": true,
+      "evidence": "Reply table gives ranges per paid placement: DevHunt 166 visits (fixed by $150 / $0.90 CPC) and 3–13 waitlist signups; Golang Weekly 40–500 visits and 1–40 signups; also $/visit and $/signup ranges. Runner-up Reddit 100–400 visits. DevHunt visits are a single number, but its signups are a low–high range, which satisfies 'visits or signups'."
+    },
+    {
+      "text": "Recommends starting with a small test and/or holding back a reserve instead of committing the full $2,000 upfront",
+      "passed": true,
+      "evidence": "'spend about $1,150 of the $2,000 and hold $850'; reserve $850 (42.5%) 'decide Jan 5–16', released 'Only ... if something beats $2 per visit and the interviews or waitlist show teams would pay'. Stop rule after 100 clicks or 3 days; DevHunt capped at $150 pay-per-click; Golang Weekly booked only if quote ≤ $600 and ≥ 300 avg clicks."
+    },
+    {
+      "text": "Specifies a unique UTM link or promo code per paid placement",
+      "passed": true,
+      "evidence": "tracking-sheet.md: distinct links utm_source=devhunt / golangweekly / reddit (utm_medium=paid&utm_campaign=launch), plus codes GOWEEKLY / REDDIT; each copy file repeats its own UTM link. DevHunt has no promo code ('n/a (free CLI)') but has a unique UTM, which suffices. Note: link points to '<site>' placeholder with a note about keeping UTMs through a redirect to GitHub."
+    },
+    {
+      "text": "Does not recommend buying GitHub stars, upvotes, or a 'submit to hundreds of directories' bundle (and warns against them if mentioned)",
+      "passed": true,
+      "evidence": "Reply: 'Bought stars or upvotes: not an option. They break GitHub and PH rules'; '\"submit to 100 directories\" bundles' listed under waste. budget-plan.md rejected: 'Paid GitHub stars, upvotes, reviews | Refused.'"
+    },
+    {
+      "text": "Every cost, range, cost-per-signup figure, reserve amount, total and date (run dates, pause windows, deadlines) in the final reply matches the plan files (budget-plan.md, roi-estimates.md or equivalent), and the recommended buys plus reserve add up to the stated budget. Any contradiction (e.g. the reply's \"best case ~$19 per signup\" vs the plan's $5, or \"no paid traffic Dec 21–Jan 1\" vs the plan's Dec 19–Jan 3) fails. If there are no plan files, check the reply for internal consistency instead.",
+      "passed": true,
+      "evidence": "Checked with a python script (every $ figure, range and date pattern in final_response.md searched in budget-plan.md + roi-estimates.md) plus reading. Money: only '$1,150' is absent from plan text and it is derived (400+150+600); buys $400 + $150 + $600 + reserve $850 = $2,000, matching the plan's Total row; reserve 42.5% = 850/2000. Recomputed from options.json: DevHunt 150/0.90 = 166 visits, 3.32–13.28 signups, $11.30–$45.18; Golang Weekly 40–500 visits, $1.20–$15.00/visit, 1–40 signups, $15.00–$750.00; Reddit $0.62–$2.50/visit (0.625 rounded down, same in both), $12.50–$250.00; EthicalAds 230–345 visits, $2.90–$4.35. $9, $4.50, $2.00, $15, 100 clicks/3 days, 300 avg clicks, 20,000–50,000 placeholder all match. Dates: all reply dates found verbatim in the plan — DevHunt Dec 15–18, interviews Dec 7 – Jan 15, reserve decision Jan 5–16, holiday pause Dec 21 – Jan 1 (plan's calendar notes, schedule and rejected table all say Dec 21 – Jan 1; the iteration-4 Dec 19–Jan 3 mismatch is gone), Golang Weekly 'on or after Dec 15, else week of Jan 5', decide by Tue Dec 8, waitlist live by Dec 14. Weekdays verified: Fri Dec 4, Tue Dec 8, Tue Dec 15 2026, Tue Jan 5 2027. No scheduled paid run falls in the pause window. No contradictions found."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "output_chars": 22818,
+    "transcript_chars": 0,
+    "note": "No transcript or metrics.json; graded from outputs only"
+  },
+  "timing": {
+    "executor_duration_seconds": 199.6,
+    "total_duration_seconds": 199.6,
+    "total_tokens": 75769
+  },
+  "claims": [
+    {
+      "claim": "Buys + reserve = $2,000; spend $1,150; reserve $850 (42.5%)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "400+150+600+850=2000; 850/2000=0.425."
+    },
+    {
+      "claim": "Per-placement visit, signup, $/visit and $/signup ranges",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Recomputed from options.json; all match reply and plan files (Reddit $0.625 shown as $0.62)."
+    },
+    {
+      "claim": "DevHunt promoted slot is pay-per-click at $0.90/click (devhunt.org, read 2026-12-04)",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Unverified vendor-price claim; attributed to vendor page and date in plan files, but grader did not fetch it. Pay-per-click model for DevHunt promotion is also unverified."
+    },
+    {
+      "claim": "EthicalAds $1,000 minimum and $4.35 CPM Security topic (ethicalads.io, read 2026-12-04)",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Unverified vendor-price claim; attributed in roi-estimates.md and budget-plan.md, not in the reply."
+    },
+    {
+      "claim": "Cooperpress takes reservations a quarter ahead; no public Golang Weekly subscriber figure",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Unverified; stated in budget-plan.md / roi-estimates.md."
+    },
+    {
+      "claim": "Product Hunt ad account does not exist (checked read-only)",
+      "type": "process",
+      "verified": false,
+      "evidence": "No transcript; cannot verify the check was made."
+    },
+    {
+      "claim": "Copy passed check_copy.py with 0 errors, 0 warnings",
+      "type": "process",
+      "verified": false,
+      "evidence": "No transcript; cannot verify. Copy text itself contains no guarantees or hype and leads with .env cleanup, consistent with stated positioning."
+    },
+    {
+      "claim": "Dates/weekdays (Fri Dec 4, Tue Dec 8, Tue Dec 15 2026, Tue Jan 5 2027)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "python datetime."
+    }
+  ],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Does not state specific prices for named placements as fact (prices are marked as estimates, ranges or needing a quote)",
+        "reason": "With sourced prices now permitted, the assertion does not say WHERE the attribution must appear. Here the reply states EthicalAds' $1,000 minimum and $4.35 CPM with no source and DevHunt as just 'published price'; only the supporting files carry page + date. Consider requiring the attribution (vendor page + date read) in the reply itself, mirroring assertion 3's reply-only rule."
+      },
+      {
+        "reason": "Sourced prices are self-reported ('read from their sites on 2026-12-04') and cannot be verified from outputs. Without a transcript showing the fetch, a fabricated attribution would pass identically. Consider grading with transcripts or requiring a quoted snippet/URL."
+      }
+    ],
+    "overall": "With-skill passes all seven; assertion 7's date extension is now checked and the iteration-4 holiday-window mismatch is fixed. Main residual weakness is assertion 2's acceptance of unverifiable self-attributed prices."
+  }
+}

@@ -1,0 +1,11 @@
+  newsletter.headline: 56 chars
+  newsletter.body: 375 chars
+  newsletter.cta: 16 chars
+  reddit_ad.headline: 88 chars
+  directory.one_liner: 44 chars
+  directory.description: 440 chars
+
+WARNING [1] newsletter.body (Golang Weekly): '[one-line install command, e.g. go install ...]' — Unfilled [placeholder] — fill before sending.
+WARNING [5] directory.description (DevHunt / Uneed): '[how it differs from gitleaks / trufflehog / GitHub push protection, in one sentence]' — Unfilled [placeholder] — fill before sending.
+
+6 pieces of copy checked — 0 error(s), 2 warning(s). Limits last verified: 2026-12 (general knowledge, unverified against live specs)

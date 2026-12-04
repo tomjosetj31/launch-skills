@@ -1,0 +1,51 @@
+[
+  {
+    "name": "AI tool directories, 2 featured listings (cap; price [get quote])",
+    "cost": 300,
+    "visits": [
+      100,
+      1000
+    ],
+    "signup_rate": [
+      0.03,
+      0.1
+    ]
+  },
+  {
+    "name": "Reddit ads test, targeted subreddits (assumes $1-4 CPC)",
+    "cost": 300,
+    "visits": [
+      75,
+      300
+    ],
+    "signup_rate": [
+      0.03,
+      0.08
+    ]
+  },
+  {
+    "name": "Productivity/AI newsletter, classified slot (deferred; cap, price [get quote])",
+    "cost": 500,
+    "reach": 20000,
+    "click_rate": [
+      0.001,
+      0.005
+    ],
+    "signup_rate": [
+      0.05,
+      0.15
+    ]
+  },
+  {
+    "name": "Product Hunt ads (no ad account yet)",
+    "cost": "[get quote]",
+    "visits": [
+      100,
+      600
+    ],
+    "signup_rate": [
+      0.03,
+      0.08
+    ]
+  }
+]

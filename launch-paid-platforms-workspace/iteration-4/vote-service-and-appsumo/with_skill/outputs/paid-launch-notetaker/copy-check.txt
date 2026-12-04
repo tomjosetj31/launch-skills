@@ -1,0 +1,12 @@
+  directory.one_liner: 43 chars
+  directory.description: 450 chars
+  newsletter.headline: 49 chars
+  newsletter.body: 305 chars
+  newsletter.cta: 11 chars
+
+WARNING [0] directory.one_liner (AI directory listing): '[core differentiator]' — Unfilled [placeholder] — fill before sending.
+WARNING [1] directory.description (AI directory listing): '[Product]' — Unfilled [placeholder] — fill before sending.
+WARNING [2] newsletter.headline (Deferred January classified draft): '[Product]' — Unfilled [placeholder] — fill before sending.
+WARNING [3] newsletter.body (Deferred January classified draft): '[Product]' — Unfilled [placeholder] — fill before sending.
+
+5 pieces of copy checked — 0 error(s), 4 warning(s). Limits last verified: 2026-12 (general knowledge, unverified against live specs)

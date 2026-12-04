@@ -1,0 +1,63 @@
+[
+  {
+    "name": "AI tool directory featured listing (e.g. There's An AI For That / Futurepedia), 1 listing",
+    "cost": "[get quote]",
+    "visits": [
+      100,
+      500
+    ],
+    "signup_rate": [
+      0.03,
+      0.1
+    ]
+  },
+  {
+    "name": "Small launch directories skip-the-line (Uneed + Microlaunch), 2 listings",
+    "cost": "[get quote]",
+    "visits": [
+      50,
+      300
+    ],
+    "signup_rate": [
+      0.03,
+      0.08
+    ]
+  },
+  {
+    "name": "Productivity/AI newsletter, secondary slot (~30k subs, via Paved/Passionfroot)",
+    "cost": "[get quote]",
+    "reach": 30000,
+    "click_rate": [
+      0.002,
+      0.01
+    ],
+    "signup_rate": [
+      0.05,
+      0.12
+    ]
+  },
+  {
+    "name": "Reddit ads test, $400 budget, Dec 10-18 (visits = assumption until test data)",
+    "cost": 400,
+    "visits": [
+      150,
+      600
+    ],
+    "signup_rate": [
+      0.03,
+      0.08
+    ]
+  },
+  {
+    "name": "Product Hunt ads (sponsored placement), after launch day",
+    "cost": "[get quote]",
+    "visits": [
+      100,
+      500
+    ],
+    "signup_rate": [
+      0.04,
+      0.1
+    ]
+  }
+]

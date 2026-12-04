@@ -1,0 +1,10 @@
+[
+  {"name": "TLDR primary sponsor slot (one edition)", "cost": "[get quote]",
+   "visits": [1000, 5000], "signup_rate": [0.0002, 0.002]},
+  {"name": "Dental office-manager / practice newsletter, primary slot (per 10k subscribers)", "cost": "[get quote]",
+   "reach": 10000, "click_rate": [0.003, 0.01], "signup_rate": [0.03, 0.08]},
+  {"name": "Dental newsletter primary slot, 25k subscribers, if priced at 2000", "cost": 2000,
+   "reach": 25000, "click_rate": [0.003, 0.01], "signup_rate": [0.03, 0.08]},
+  {"name": "TLDR slot, if it cost the full 5000 budget", "cost": 5000,
+   "visits": [1000, 5000], "signup_rate": [0.0002, 0.002]}
+]
