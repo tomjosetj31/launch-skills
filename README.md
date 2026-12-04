@@ -91,3 +91,7 @@ For the paid skill, iterations 4–5 tightened the checks (ranges and figures in
 ## Keeping it current
 
 Platform rules and prices change. Each reference file has a `Last verified` date. When a limit changes, update the reference file and `scripts/limits.json` together. After editing a skill, rebuild its `.skill` package so the upload matches the folder.
+
+## License
+
+[MIT](LICENSE). Both skills are free to use, modify and share.

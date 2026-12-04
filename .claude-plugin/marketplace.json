@@ -21,8 +21,15 @@
         "./launch-paid-platforms"
       ],
       "category": "productivity",
-      "tags": ["launch", "marketing", "product-hunt", "hacker-news", "copywriting"],
-      "homepage": "https://github.com/tomjosetj31/launch-skills"
+      "tags": [
+        "launch",
+        "marketing",
+        "product-hunt",
+        "hacker-news",
+        "copywriting"
+      ],
+      "homepage": "https://github.com/tomjosetj31/launch-skills",
+      "license": "MIT"
     }
   ]
 }
