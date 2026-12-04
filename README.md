@@ -16,12 +16,26 @@ Two Claude skills for planning a product launch: one for **free platforms**, one
 
 ## Install
 
-**Claude apps (claude.ai / desktop):** upload `launch-free-platforms.skill` and/or `launch-paid-platforms.skill` under *Settings → Capabilities → Skills*.
+**Claude Code (recommended):** install both skills as a plugin. You get updates when this repo changes.
 
-**Claude Code:** copy the skill folders into your skills directory:
+```
+/plugin install launch-skills --marketplace tomjosetj31/launch-skills
+```
+
+On older Claude Code versions, add the marketplace first:
+
+```
+/plugin marketplace add tomjosetj31/launch-skills
+/plugin install launch-skills@launch-skills
+```
+
+**Claude apps (claude.ai / desktop):** download `launch-free-platforms.skill` and/or `launch-paid-platforms.skill` from the [latest release](https://github.com/tomjosetj31/launch-skills/releases/latest), then upload them under *Settings → Capabilities → Skills*.
+
+**Manual:** copy the skill folders into your skills directory:
 
 ```bash
-cp -r launch-free-platforms launch-paid-platforms ~/.claude/skills/
+git clone https://github.com/tomjosetj31/launch-skills.git
+cp -r launch-skills/launch-free-platforms launch-skills/launch-paid-platforms ~/.claude/skills/
 ```
 
 Then just ask, e.g. *"We're launching our Chrome extension on Jan 20 — where should we launch and can you draft the copy?"* or *"I have $1,500 for launch, is a TLDR sponsorship worth it?"*

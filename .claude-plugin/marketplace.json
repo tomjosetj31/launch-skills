@@ -1,0 +1,28 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "launch-skills",
+  "description": "Claude skills for planning a product launch on free platforms and paid placements",
+  "owner": {
+    "name": "tomjosetj31"
+  },
+  "plugins": [
+    {
+      "name": "launch-skills",
+      "displayName": "Launch Skills",
+      "description": "Plan and write a product launch: pick free platforms (Product Hunt, Show HN, Reddit, X, LinkedIn, stores, directories), build a dated timeline, draft platform-native copy checked against each platform's limits and rules, and judge paid placements (newsletters, directory fast-tracks, launch ads, AppSumo) on cost per signup.",
+      "version": "1.0.0",
+      "author": {
+        "name": "tomjosetj31"
+      },
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./launch-free-platforms",
+        "./launch-paid-platforms"
+      ],
+      "category": "productivity",
+      "tags": ["launch", "marketing", "product-hunt", "hacker-news", "copywriting"],
+      "homepage": "https://github.com/tomjosetj31/launch-skills"
+    }
+  ]
+}
